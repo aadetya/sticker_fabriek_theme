@@ -1,0 +1,168 @@
+{
+  "landingUrl": "/pages/stickers-electrostatic",
+  "parentToken": "AS1",
+  "parentTokens": [
+    {
+      "token": "AS1",
+      "label": "50 µ Stafix wit"
+    },
+    {
+      "token": "AS2",
+      "label": "50 µ Stafix transparant"
+    }
+  ],
+  "delimiter": "...",
+  "defaultSize": "PASA440",
+  "sizes": {
+    "PASR640": {
+      "label": "Round, 9.5 cm",
+      "dimensions": "9.5 × 9.5 cm",
+      "deepLinkBase": "https://www.onlineprinters.nl/p/statische-stickers-rond-95x95mm",
+      "defaultQty": 10
+    },
+    "PASR540": {
+      "label": "Round, 14.8 cm",
+      "dimensions": "14.8 × 14.8 cm",
+      "deepLinkBase": "https://www.onlineprinters.nl/p/statische-stickers-rond-148x148mm",
+      "defaultQty": 10
+    },
+    "PASR440": {
+      "label": "Round, 21 cm",
+      "dimensions": "21.0 × 21.0 cm",
+      "deepLinkBase": "https://www.onlineprinters.nl/p/statische-stickers-rond-210x210mm",
+      "defaultQty": 10
+    },
+    "PASO640": {
+      "label": "Oval, 9.5×14.5 cm",
+      "dimensions": "9.5 × 14.5 cm",
+      "deepLinkBase": "https://www.onlineprinters.nl/p/statische-stickers-ovaal-95x145mm",
+      "defaultQty": 10
+    },
+    "PASA840": {
+      "label": "A8",
+      "dimensions": "5.2 × 7.4 cm",
+      "deepLinkBase": "https://www.onlineprinters.nl/p/statische-stickers-a8",
+      "defaultQty": 10
+    },
+    "PASA740": {
+      "label": "A7",
+      "dimensions": "7.4 × 10.5 cm",
+      "deepLinkBase": "https://www.onlineprinters.nl/p/statische-stickers-a7",
+      "defaultQty": 10
+    },
+    "PASA640": {
+      "label": "A6",
+      "dimensions": "10.5 × 14.8 cm",
+      "deepLinkBase": "https://www.onlineprinters.nl/p/statische-stickers-a6",
+      "defaultQty": 10
+    },
+    "PASA540": {
+      "label": "A5",
+      "dimensions": "14.8 × 21.0 cm",
+      "deepLinkBase": "https://www.onlineprinters.nl/p/statische-stickers-a5",
+      "defaultQty": 10
+    },
+    "PASA440": {
+      "label": "A4",
+      "dimensions": "21.0 × 29.7 cm",
+      "deepLinkBase": "https://www.onlineprinters.nl/p/statische-stickers-a4",
+      "defaultQty": 10
+    },
+    "PASDL40": {
+      "label": "DL",
+      "dimensions": "10.5 × 21.0 cm",
+      "deepLinkBase": "https://www.onlineprinters.nl/p/statische-stickers-dl",
+      "defaultQty": 10
+    },
+    "PASMX40": {
+      "label": "Maxi format",
+      "dimensions": "12.5 × 23.5 cm",
+      "deepLinkBase": "https://www.onlineprinters.nl/p/statische-stickers-maxi-formaat",
+      "defaultQty": 10
+    },
+    "PASQ840": {
+      "label": "square 5.2 cm",
+      "dimensions": "5.2 × 5.2 cm",
+      "deepLinkBase": "https://www.onlineprinters.nl/p/statische-stickers-a8-vierkant",
+      "defaultQty": 10
+    },
+    "PASQ740": {
+      "label": "square 7.4 cm",
+      "dimensions": "7.4 × 7.4 cm",
+      "deepLinkBase": "https://www.onlineprinters.nl/p/statische-stickers-a7-vierkant",
+      "defaultQty": 10
+    },
+    "PASQ640": {
+      "label": "square 10.5 cm",
+      "dimensions": "10.5 × 10.5 cm",
+      "deepLinkBase": "https://www.onlineprinters.nl/p/statische-stickers-a6-vierkant",
+      "defaultQty": 10
+    },
+    "PASQ540": {
+      "label": "square 14.8 cm",
+      "dimensions": "14.8 × 14.8 cm",
+      "deepLinkBase": "https://www.onlineprinters.nl/p/statische-stickers-a5-vierkant",
+      "defaultQty": 10
+    },
+    "PASQ440": {
+      "label": "square 21 cm",
+      "dimensions": "21.0 × 21.0 cm",
+      "deepLinkBase": "https://www.onlineprinters.nl/p/statische-stickers-a4-vierkant",
+      "defaultQty": 10
+    },
+    "PASH640": {
+      "label": "A6 half",
+      "dimensions": "5.0 × 14.8 cm",
+      "deepLinkBase": "https://www.onlineprinters.nl/p/statische-stickers-a6-half",
+      "defaultQty": 10
+    },
+    "PASH540": {
+      "label": "A5 half",
+      "dimensions": "7.2 × 21.0 cm",
+      "deepLinkBase": "https://www.onlineprinters.nl/p/statische-stickers-a5-half",
+      "defaultQty": 10
+    },
+    "PASH440": {
+      "label": "A4 half",
+      "dimensions": "10.3 × 29.7 cm",
+      "deepLinkBase": "https://www.onlineprinters.nl/p/statische-stickers-a4-half",
+      "defaultQty": 10
+    },
+    "PASD440": {
+      "label": "1/3 A4",
+      "dimensions": "9.9 × 21.0 cm",
+      "deepLinkBase": "https://www.onlineprinters.nl/p/statische-stickers-1-3-a4",
+      "defaultQty": 10
+    },
+    "PASD340": {
+      "label": "1/3 A3",
+      "dimensions": "14.0 × 29.7 cm",
+      "deepLinkBase": "https://www.onlineprinters.nl/p/statische-stickers-1-3-a3",
+      "defaultQty": 10
+    },
+    "PASV840": {
+      "label": "5.5 × 8.5 cm",
+      "dimensions": "5.5 × 8.5 cm",
+      "deepLinkBase": "https://www.onlineprinters.nl/p/statische-stickers-55x85mm",
+      "defaultQty": 10
+    },
+    "PASV940": {
+      "label": "5.0 × 9.0 cm",
+      "dimensions": "5.0 × 9.0 cm",
+      "deepLinkBase": "https://www.onlineprinters.nl/p/statische-stickers-50x90mm",
+      "defaultQty": 10
+    },
+    "PASOS40": {
+      "label": "Ring binder spine (small)",
+      "dimensions": "4.2 × 19.6 cm",
+      "deepLinkBase": "https://www.onlineprinters.nl/p/statische-stickers-ordnerrug-smal",
+      "defaultQty": 10
+    },
+    "PASOB40": {
+      "label": "Ring binder spine (wide)",
+      "dimensions": "6.5 × 19.6 cm",
+      "deepLinkBase": "https://www.onlineprinters.nl/p/statische-stickers-ordnerrug-breed",
+      "defaultQty": 10
+    }
+  }
+}

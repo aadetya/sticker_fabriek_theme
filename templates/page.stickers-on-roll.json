@@ -1,0 +1,42 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "browse-hero",
+      "settings": {
+        "eyebrow": "Stickers on Roll",
+        "heading": "Stickers on Roll",
+        "subheading": "Labels and stickers on roll for packaging and products",
+        "browse_label": "Browse all",
+        "browse_link": "/pages/browse",
+        "secondary_label": "Back to categories",
+        "secondary_link": "/",
+        "highlight_tags": "Shaped, Standard, Labels, Shaped Labels"
+      }
+    },
+    "subcats": {
+      "type": "catalog-subcategories",
+      "settings": {
+        "eyebrow": "Choose a subcategory",
+        "heading": "Pick a roll type",
+        "subheading": "Select a roll format to view available options."
+      },
+      "blocks": {
+        "shaped": { "type": "subcategory", "settings": { "pill": "Shaped", "title": "Shaped", "desc": "Custom shaped labels on rolls.", "link": "/pages/browse" } },
+        "standard": { "type": "subcategory", "settings": { "pill": "Standard", "title": "Standard", "desc": "Standard format labels on rolls.", "link": "/pages/browse" } },
+        "labels": { "type": "subcategory", "settings": { "pill": "Labels", "title": "Labels", "desc": "Product labels for packaging and bottles.", "link": "/pages/browse" } },
+        "shaped-labels": { "type": "subcategory", "settings": { "pill": "Shaped", "title": "Shaped Labels", "desc": "Die-cut labels in custom shapes.", "link": "/pages/browse" } }
+      },
+      "block_order": ["shaped","standard","labels","shaped-labels"]
+    }
+  },
+  "order": ["hero","subcats"]
+}

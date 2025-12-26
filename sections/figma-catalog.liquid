@@ -1,0 +1,708 @@
+{{ 'figma-catalog.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'figma-catalog.js' | asset_url }}" defer></script>
+
+{% liquid
+  assign product_limit = section.settings.product_limit | default: 32 | plus: 0
+  assign fallback_category_label = section.settings.fallback_category_label | default: 'Miscellaneous' | strip
+
+  assign collection_obj = nil
+  assign selected_collection = section.settings.collection
+  if selected_collection != blank
+    if selected_collection.handle != blank
+      assign collection_obj = selected_collection
+    else
+      assign collection_obj = collections[selected_collection]
+    endif
+  endif
+  if collection_obj == blank
+    assign collection_obj = collections['sticker-website-products']
+  endif
+  if collection_obj == blank
+    assign collection_obj = collections['all']
+  endif
+
+  assign category_blocks = section.blocks | where: 'type', 'category'
+  assign product_tile_blocks = section.blocks | where: 'type', 'product_tile'
+  assign filter_blocks = section.blocks | where: 'type', 'filter_group'
+  assign filter_option_blocks = section.blocks | where: 'type', 'filter_option'
+  assign sort_option_blocks = section.blocks | where: 'type', 'sort_option'
+
+  assign products_source = section.settings.products_source | default: 'auto'
+  assign use_blocks = false
+  assign use_collection = false
+  case products_source
+    when 'blocks'
+      assign use_blocks = true
+    when 'collection'
+      assign use_collection = true
+    when 'both'
+      assign use_blocks = true
+      assign use_collection = true
+    else
+      if product_tile_blocks.size > 0
+        assign use_blocks = true
+      else
+        assign use_collection = true
+      endif
+  endcase
+%}
+
+{%- capture products_json -%}
+[
+  {%- assign printed_any = false -%}
+
+  {%- if use_blocks and product_tile_blocks.size > 0 -%}
+    {%- for block in product_tile_blocks -%}
+      {%- if printed_any -%},{%- endif -%}
+      {%- assign printed_any = true -%}
+
+      {%- assign img_url = '' -%}
+      {%- if block.settings.image != blank -%}
+        {%- assign img_url = block.settings.image | image_url: width: 720 -%}
+      {%- endif -%}
+
+      {
+        "id": {{ block.id | json }},
+        "bar_label": {{ block.settings.bar_label | default: '' | json }},
+        "title": {{ block.settings.title | json }},
+        "url": {{ block.settings.link | default: '#' | json }},
+        "price": {{ block.settings.price_text | default: '' | json }},
+        "price_cents": null,
+        "created_at": null,
+        "sort_rank": {},
+        "provider": {{ block.settings.provider | default: '' | json }},
+        "category": {{ block.settings.category | default: '' | json }},
+        "subcategory": {{ block.settings.subcategory | default: '' | json }},
+        "product_type": {{ block.settings.product_type | default: '' | json }},
+        "shapes": {{ block.settings.shapes | default: '' | json }},
+        "materials": {{ block.settings.materials | default: '' | json }},
+        "applications": {{ block.settings.applications | default: '' | json }},
+        "industries": {{ block.settings.industries | default: '' | json }},
+        "properties": {{ block.settings.properties | default: '' | json }},
+        "tags": {{ block.settings.tags | default: '' | json }},
+        "image": {{ img_url | json }},
+        "description": {{ block.settings.desc | default: '' | strip_html | truncate: 140 | json }}
+      }
+    {%- endfor -%}
+  {%- endif -%}
+
+		    {%- if use_collection -%}
+		    {%- for product in collection_obj.products limit: product_limit -%}
+		      {%- if printed_any -%},{%- endif -%}
+		      {%- assign printed_any = true -%}
+
+			      {%- assign cat_raw = product.metafields.custom.category.value -%}
+			      {%- assign provider_raw = product.metafields.fulfillment.provider.value -%}
+			      {%- assign bar_raw = product.metafields.custom.bar_label.value -%}
+			      {%- assign provider_norm = provider_raw | default: product.vendor | downcase -%}
+
+			      {%- assign shapes_raw = product.metafields.custom.shapes.value -%}
+			      {%- if shapes_raw == blank -%}{%- assign shapes_raw = product.metafields.custom.shape.value -%}{%- endif -%}
+
+		      {%- assign materials_raw = product.metafields.custom.materials.value -%}
+		      {%- if materials_raw == blank -%}{%- assign materials_raw = product.metafields.custom.material.value -%}{%- endif -%}
+
+		      {%- assign applications_raw = product.metafields.custom.applications.value -%}
+		      {%- if applications_raw == blank -%}{%- assign applications_raw = product.metafields.custom.application.value -%}{%- endif -%}
+
+		      {%- assign industries_raw = product.metafields.custom.industries.value -%}
+		      {%- if industries_raw == blank -%}{%- assign industries_raw = product.metafields.custom.industry.value -%}{%- endif -%}
+
+			      {%- assign properties_raw = product.metafields.custom.properties.value -%}
+			      {%- assign card_desc_raw = product.metafields.custom.card_description.value -%}
+			      {%- assign product_type_raw = product.type | default: product.product_type | strip -%}
+			      {%- if product_type_raw == blank -%}{%- assign product_type_raw = fallback_category_label -%}{%- endif -%}
+			      {%- assign cat_raw = cat_raw | default: product_type_raw -%}
+
+		      {%- comment -%}
+		        Subcategory mapping
+		        - Primary: `custom.subcategories` (list) or `custom.subcategory` (text)
+		      {%- endcomment -%}
+			      {%- assign subcats_value = product.metafields.custom.subcategories.value -%}
+			      {%- assign subcats_text = '' -%}
+			      {%- if subcats_value == blank -%}{%- assign subcats_text = product.metafields.custom.subcategory.value -%}{%- endif -%}
+
+		      {%- assign first_sub = '' -%}
+		      {%- if subcats_value != blank -%}
+		        {%- assign first_sub = subcats_value | first -%}
+		      {%- elsif subcats_text != blank -%}
+		        {%- assign first_sub = subcats_text | split: '\n' | first -%}
+		      {%- endif -%}
+
+		      {%- comment -%}
+		        Optional landing/configurator URL override (for products that need a landing step like size selection).
+	        Priority:
+	        1) custom.landing_page (page reference) -> page.url
+	        2) custom.landing_url (text/url) / custom.configurator_url (text/url)
+	        3) For opconnect: a page with the same handle as the product handle (convention)
+	        4) product.url
+	      {%- endcomment -%}
+		      {%- assign tile_url = '' -%}
+		      {%- assign landing_page_ref = product.metafields.custom.landing_page.value -%}
+		      {%- if landing_page_ref != blank and landing_page_ref.url != blank -%}
+		        {%- assign tile_url = landing_page_ref.url -%}
+		      {%- else -%}
+		        {%- assign tile_url = product.metafields.custom.landing_url.value -%}
+		        {%- if tile_url == blank -%}{%- assign tile_url = product.metafields.custom.configurator_url.value -%}{%- endif -%}
+		      {%- endif -%}
+	      {%- if tile_url == blank -%}
+	        {%- if provider_norm contains 'opconnect' or provider_norm contains 'onlineprinters' -%}
+	          {%- assign landing_page_by_handle = pages[product.handle] -%}
+	          {%- if landing_page_by_handle != blank -%}
+	            {%- assign tile_url = landing_page_by_handle.url -%}
+	          {%- endif -%}
+	        {%- endif -%}
+	      {%- endif -%}
+	      {%- assign tile_url = tile_url | default: product.url -%}
+
+	      {
+	        "id": {{ product.id | json }},
+	        "title": {{ product.title | json }},
+	        "url": {{ tile_url | json }},
+	        "price": {{ product.price_min | money | json }},
+	        "price_cents": {{ product.price_min | default: 0 | plus: 0 | json }},
+	        "created_at": {{ product.created_at | date: "%s" | plus: 0 | json }},
+	        "sort_rank": {
+	          {%- assign printed_sort_rank = false -%}
+	          {%- for sort_block in sort_option_blocks -%}
+	            {%- assign sort_key = sort_block.settings.key | default: sort_block.settings.label | handleize -%}
+	            {%- assign mf = sort_block.settings.rank_metafield | strip -%}
+	            {%- if mf contains '.' and sort_key != blank -%}
+	              {%- assign mf_parts = mf | split: '.' -%}
+	              {%- assign mf_ns = mf_parts[0] | strip -%}
+	              {%- assign mf_key = mf_parts[1] | strip -%}
+	              {%- if mf_ns != blank and mf_key != blank -%}
+	                {%- if printed_sort_rank -%},{%- endif -%}
+	                {%- assign printed_sort_rank = true -%}
+	                {{ sort_key | json }}: {{ product.metafields[mf_ns][mf_key].value | json }}
+	              {%- endif -%}
+	            {%- endif -%}
+	          {%- endfor -%}
+	        },
+	        "provider": {{ provider_raw | default: product.vendor | json }},
+		        "bar_label": {{ bar_raw | default: '' | json }},
+		        "category": {{ cat_raw | default: '' | json }},
+		        "subcategory": {{ first_sub | default: '' | json }},
+		        "subcategories": {%- if subcats_value != blank -%}{{ subcats_value | json }}{%- elsif subcats_text != blank -%}{{ subcats_text | json }}{%- else -%}{{ '' | json }}{%- endif -%},
+	        "product_type": {{ product_type_raw | default: '' | json }},
+	        "shapes": {{ shapes_raw | default: '' | json }},
+	        "materials": {{ materials_raw | default: '' | json }},
+	        "applications": {{ applications_raw | default: '' | json }},
+        "industries": {{ industries_raw | default: '' | json }},
+        "properties": {{ properties_raw | default: '' | json }},
+        "tags": {{ product.tags | json }},
+        {%- assign featured_image_url = '' -%}
+        {%- if product.featured_image != blank -%}
+          {%- assign featured_image_url = product.featured_image | image_url: width: 720 -%}
+        {%- endif -%}
+        "image": {{ featured_image_url | json }}
+        ,"description": {{ card_desc_raw | default: product.description | strip_html | truncate: 140 | json }}
+      }
+    {%- endfor -%}
+  {%- endif -%}
+]
+{%- endcapture -%}
+
+{%- capture sorts_json -%}
+[
+  {%- assign printed_sort = false -%}
+  {%- for block in sort_option_blocks -%}
+    {%- assign key = block.settings.key | default: block.settings.label | handleize -%}
+    {%- assign label = block.settings.label | default: key -%}
+    {%- assign mode = block.settings.mode | default: 'featured' -%}
+    {%- assign mf = block.settings.rank_metafield | strip -%}
+    {%- if key != blank and label != blank -%}
+      {%- if printed_sort -%},{%- endif -%}
+      {%- assign printed_sort = true -%}
+      { "key": {{ key | json }}, "label": {{ label | json }}, "mode": {{ mode | json }}, "rank_metafield": {{ mf | json }} }
+    {%- endif -%}
+  {%- endfor -%}
+]
+{%- endcapture -%}
+
+{%- capture categories_json -%}
+[
+  {%- if category_blocks.size > 0 -%}
+    {%- for block in category_blocks -%}
+      {%- assign sub_lines = block.settings.subcategories | split: '\n' -%}
+      {
+        "id": {{ block.settings.slug | default: block.settings.title | handleize | json }},
+        "name": {{ block.settings.title | json }},
+        "slug": {{ block.settings.slug | default: block.settings.title | handleize | json }},
+        "description": {{ block.settings.desc | json }},
+        "subcategories": [
+          {%- assign printed = false -%}
+          {%- assign clean_subs = block.settings.subcategories | replace: '\r', '' | strip | split: '\n' -%}
+          {%- for line in clean_subs -%}
+            {%- assign trimmed = line | strip -%}
+            {%- if trimmed != '' -%}
+              {%- assign parts = trimmed | split: '|' -%}
+              {%- assign sub_name = parts[0] | strip -%}
+              {%- assign sub_slug = parts[1] | default: parts[0] | handleize -%}
+              {%- if printed -%},{%- endif -%}
+              {%- assign printed = true -%}
+              { "id": {{ sub_slug | json }}, "name": {{ sub_name | json }}, "slug": {{ sub_slug | json }} }
+            {%- endif -%}
+          {%- endfor -%}
+        ]
+      }{%- unless forloop.last -%},{%- endunless -%}
+    {%- endfor -%}
+  {%- else -%}
+    {
+      "id": "large-stickers",
+      "name": "Large Stickers",
+      "slug": "large-stickers",
+      "description": "Large format stickers for vehicles, walls, floors, and more",
+      "subcategories": [
+        {"id": "carwrap", "name": "Carwrap", "slug": "carwrap"},
+        {"id": "wall", "name": "Wall", "slug": "wall"},
+        {"id": "vinyl", "name": "Vinyl", "slug": "vinyl"},
+        {"id": "window", "name": "Window", "slug": "window"},
+        {"id": "floor", "name": "Floor", "slug": "floor"},
+        {"id": "impact-resistant", "name": "Impact-Resistant", "slug": "impact-resistant"},
+        {"id": "magnetic", "name": "Magnetic", "slug": "magnetic"},
+        {"id": "whiteboard", "name": "Whiteboard", "slug": "whiteboard"},
+        {"id": "asphalt", "name": "Asphalt", "slug": "asphalt"}
+      ]
+    },
+    {
+      "id": "small-stickers",
+      "name": "Small Stickers",
+      "slug": "small-stickers",
+      "description": "Promotional and industrial stickers for branding and marketing",
+      "subcategories": [
+        {"id": "promotional", "name": "Promotional", "slug": "promotional"},
+        {"id": "industrial", "name": "Industrial", "slug": "industrial"},
+        {"id": "cross-motor", "name": "Cross Motor", "slug": "cross-motor"}
+      ]
+    },
+    {
+      "id": "stickers-on-roll",
+      "name": "Stickers on Roll",
+      "slug": "stickers-on-roll",
+      "description": "Labels and stickers on roll for packaging and products",
+      "subcategories": [
+        {"id": "shaped", "name": "Shaped", "slug": "shaped"},
+        {"id": "standard", "name": "Standard", "slug": "standard"},
+        {"id": "labels", "name": "Labels", "slug": "labels"},
+        {"id": "shaped-labels", "name": "Shaped Labels", "slug": "shaped-labels"}
+      ]
+    },
+    {
+      "id": "sticker-sheets",
+      "name": "Sticker Sheets",
+      "slug": "sticker-sheets",
+      "description": "Multiple stickers on sheets for collections and distribution",
+      "subcategories": [
+        {"id": "sheets", "name": "Sheets", "slug": "sheets"},
+        {"id": "stickers-on-sheets", "name": "Stickers on Sheets", "slug": "stickers-on-sheets"}
+      ]
+    }
+  {%- endif -%}
+]
+{%- endcapture -%}
+
+{%- capture filters_json -%}
+[
+  {%- if filter_blocks.size > 0 -%}
+    {%- for block in filter_blocks -%}
+      {%- assign group_id = block.settings.id | default: block.settings.label | handleize -%}
+    {
+      "id": {{ group_id | json }},
+      "label": {{ block.settings.label | json }},
+      "source": {{ block.settings.source | default: '' | json }},
+      "options": [
+        {%- assign printed = false -%}
+        {%- for opt in filter_option_blocks -%}
+          {%- assign opt_group = opt.settings.group_id | default: '' | handleize -%}
+          {%- if opt_group == group_id -%}
+            {%- if printed -%},{%- endif -%}
+            {%- assign printed = true -%}
+            {%- assign opt_id = opt.settings.id | default: opt.settings.label -%}
+            { "id": {{ opt_id | json }}, "label": {{ opt.settings.label | json }} }
+          {%- endif -%}
+        {%- endfor -%}
+        {%- unless printed -%}
+          {%- assign clean_options = block.settings.options | replace: '\r', '' | newline_to_br | split: '<br />' -%}
+          {%- assign first = true -%}
+          {%- for line in clean_options -%}
+            {%- assign trimmed = line | strip -%}
+            {%- if trimmed != '' -%}
+              {%- assign parts = trimmed | split: '|' -%}
+              {%- assign opt_label = parts[0] | strip -%}
+              {%- assign opt_id = parts[1] | default: opt_label | strip -%}
+              {%- unless first -%},{%- endunless -%}
+              {%- assign first = false -%}
+              { "id": {{ opt_id | json }}, "label": {{ opt_label | json }} }
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endunless -%}
+      ]
+    }{%- unless forloop.last -%},{%- endunless -%}
+    {%- endfor -%}
+  {%- else -%}
+    {
+      "id": "product-type",
+      "label": "Product Type",
+      "options": [
+        { "id": "Large Stickers", "label": "Large Stickers" },
+        { "id": "Small Stickers", "label": "Small Stickers" },
+        { "id": "Stickers on Roll", "label": "Stickers on Roll" },
+        { "id": "Sticker Sheets", "label": "Sticker Sheets" }
+      ]
+    },
+    {
+      "id": "shape",
+      "label": "Shape",
+      "options": [
+        { "id": "Round", "label": "Round" },
+        { "id": "Square", "label": "Square" },
+        { "id": "Oval", "label": "Oval" },
+        { "id": "Rectangular", "label": "Rectangular" },
+        { "id": "Custom / Contour Cut", "label": "Custom / Contour Cut" }
+      ]
+    },
+    {
+      "id": "material",
+      "label": "Material / Feature",
+      "options": [
+        { "id": "Vinyl", "label": "Vinyl" },
+        { "id": "Paper", "label": "Paper" },
+        { "id": "Eco-Friendly", "label": "Eco-Friendly" },
+        { "id": "Neon", "label": "Neon" },
+        { "id": "Reflective/Luminescent", "label": "Reflective/Luminescent" },
+        { "id": "Removable", "label": "Removable" },
+        { "id": "3D", "label": "3D" },
+        { "id": "Sticky Lettering", "label": "Sticky Lettering" },
+        { "id": "Double-Sided", "label": "Double-Sided" },
+        { "id": "Large Adhesive Film", "label": "Large Adhesive Film" }
+      ]
+    },
+    {
+      "id": "application",
+      "label": "Application / Use Case",
+      "options": [
+        { "id": "Indoor", "label": "Indoor" },
+        { "id": "Outdoor", "label": "Outdoor" },
+        { "id": "Car/Vehicle", "label": "Car/Vehicle" },
+        { "id": "Walls/Interior", "label": "Walls/Interior" },
+        { "id": "Windows/Glass", "label": "Windows/Glass" },
+        { "id": "Floors/Asphalt", "label": "Floors/Asphalt" },
+        { "id": "Industrial", "label": "Industrial" },
+        { "id": "Promotional/Marketing", "label": "Promotional/Marketing" }
+      ]
+    },
+    {
+      "id": "industry",
+      "label": "Industry",
+      "options": [
+        { "id": "Retail & Shops", "label": "Retail & Shops" },
+        { "id": "Food & Beverage", "label": "Food & Beverage" },
+        { "id": "Automotive/Motorcycles", "label": "Automotive/Motorcycles" },
+        { "id": "Office/Corporate", "label": "Office/Corporate" },
+        { "id": "Event & Promotion", "label": "Event & Promotion" }
+      ]
+    },
+    {
+      "id": "properties",
+      "label": "Properties",
+      "options": [
+        { "id": "Impact-Resistant", "label": "Impact-Resistant" },
+        { "id": "Magnetic", "label": "Magnetic" },
+        { "id": "Whiteboard", "label": "Whiteboard" },
+        { "id": "Reusable/Removable", "label": "Reusable/Removable" },
+        { "id": "Waterproof/Weatherproof", "label": "Waterproof/Weatherproof" },
+        { "id": "Eco-Friendly/Vegan", "label": "Eco-Friendly/Vegan" }
+      ]
+    }
+  {%- endif -%}
+]
+{%- endcapture -%}
+
+<section
+  class="figma-catalog"
+  data-figma-catalog
+  data-default-category="{{ section.settings.default_category | escape }}"
+  data-show-count="{{ section.settings.show_count }}"
+  data-filters-title="{{ section.settings.filters_title | escape }}"
+  data-product-cta="{{ section.settings.product_cta_label | escape }}"
+  data-page-size="{{ section.settings.page_size | default: 12 | plus: 0 }}"
+  data-default-sort="{{ section.settings.default_sort | default: 'featured' | escape }}"
+  data-default-view="{{ section.settings.default_view | default: 'grid' | escape }}"
+  data-show-view-toggle="{{ section.settings.show_view_toggle }}"
+  data-show-sort="{{ section.settings.show_sort }}"
+  data-show-breadcrumbs="{{ section.settings.show_breadcrumbs }}"
+>
+  <div class="figma-catalog__head">
+    <div>
+      {% if section.settings.heading != blank %}
+        <h2 class="figma-catalog__title">{{ section.settings.heading }}</h2>
+      {% endif %}
+      {% if section.settings.subheading != blank %}
+        <p class="figma-catalog__desc">{{ section.settings.subheading }}</p>
+      {% endif %}
+      {%- if request.design_mode -%}
+        <p class="figma-catalog__debug" role="note">
+          <strong>Debug:</strong>
+          collection={{ collection_obj.handle | default: selected_collection | default: 'all' }},
+          all_products={{ collection_obj.all_products_count | default: 0 }},
+          products={{ collection_obj.products_count | default: 0 }}
+        </p>
+      {%- endif -%}
+    </div>
+    <div class="figma-count" data-figma-count></div>
+  </div>
+
+  <div class="figma-catalog__layout">
+    <aside class="figma-filterswrap">
+      <div class="figma-filterswrap__head">
+        <div class="figma-filterswrap__title">
+          <span aria-hidden="true">🎛</span>
+          <span>{{ section.settings.filters_title | default: 'Filters' }}</span>
+          <span class="figma-filterswrap__badge" data-figma-filter-count hidden>0</span>
+        </div>
+        <button type="button" class="figma-clear" data-figma-clear>Clear all</button>
+      </div>
+
+      <div class="figma-filters" data-figma-filters-mount></div>
+    </aside>
+
+    <div class="figma-results">
+      <nav class="figma-breadcrumbs" data-figma-breadcrumbs hidden></nav>
+
+      <div class="figma-active" data-figma-active hidden>
+        <div class="figma-active__head">
+          <div class="figma-active__title">Active Filters (<span data-figma-active-count>0</span>)</div>
+          <button type="button" class="figma-clear" data-figma-clear>Clear all</button>
+        </div>
+        <div class="figma-chips figma-chips--bar" data-figma-selected></div>
+      </div>
+
+      <div class="figma-toolbar" data-figma-toolbar>
+        <div class="figma-toolbar__view" data-figma-view-toggle>
+          <span class="figma-toolbar__label">View:</span>
+          <button type="button" class="figma-viewbtn" data-figma-view="grid" aria-pressed="true" title="Grid view">
+            <span aria-hidden="true">▦</span><span class="visually-hidden">Grid</span>
+          </button>
+          <button type="button" class="figma-viewbtn" data-figma-view="list" aria-pressed="false" title="List view">
+            <span aria-hidden="true">≡</span><span class="visually-hidden">List</span>
+          </button>
+        </div>
+        <div class="figma-toolbar__sort" data-figma-sort-wrap>
+          <label class="figma-toolbar__label" for="figma-sort-{{ section.id }}">Sort by:</label>
+          <select id="figma-sort-{{ section.id }}" class="figma-sort" data-figma-sort></select>
+        </div>
+      </div>
+
+      <div class="figma-grid" data-figma-grid></div>
+
+      <div class="figma-results__footer">
+        <div class="figma-results__summary" data-figma-summary></div>
+        <div class="figma-pagination" data-figma-pagination></div>
+      </div>
+    </div>
+  </div>
+
+  <script type="application/json" data-figma-products>{{ products_json | strip_newlines }}</script>
+  <script type="application/json" data-figma-categories>{{ categories_json | strip_newlines }}</script>
+  <script type="application/json" data-figma-filters>{{ filters_json | strip_newlines }}</script>
+  <script type="application/json" data-figma-sorts>{{ sorts_json | strip_newlines }}</script>
+</section>
+
+{% schema %}
+{
+  "name": "Figma catalog (filters)",
+  "presets": [
+    {
+      "name": "Figma catalog",
+      "blocks": [
+        { "type": "category", "settings": { "title": "Large Stickers", "slug": "large-stickers", "desc": "Large format stickers for vehicles, walls, floors, and more", "subcategories": "Carwrap|carwrap\nWall|wall\nVinyl|vinyl\nWindow|window\nFloor|floor\nImpact-Resistant|impact-resistant\nMagnetic|magnetic\nWhiteboard|whiteboard\nAsphalt|asphalt" } },
+        { "type": "category", "settings": { "title": "Small Stickers", "slug": "small-stickers", "desc": "Promo and industrial stickers for branding and marketing", "subcategories": "Promotional|promotional\nIndustrial|industrial\nCross Motor|cross-motor" } },
+        { "type": "category", "settings": { "title": "Stickers on Roll", "slug": "stickers-on-roll", "desc": "Labels and stickers on roll for packaging and products", "subcategories": "Shaped|shaped\nStandard|standard\nLabels|labels\nShaped Labels|shaped-labels" } },
+        { "type": "category", "settings": { "title": "Sticker Sheets", "slug": "sticker-sheets", "desc": "Multiple stickers on sheets for collections and distribution", "subcategories": "Sheets|sheets\nStickers on Sheets|stickers-on-sheets" } },
+        { "type": "filter_group", "settings": { "label": "Product Type", "id": "product-type", "options": "" } },
+        { "type": "filter_group", "settings": { "label": "Shape", "id": "shape", "options": "" } },
+        { "type": "filter_group", "settings": { "label": "Material / Feature", "id": "material", "options": "" } },
+        { "type": "filter_group", "settings": { "label": "Application / Use Case", "id": "application", "options": "" } },
+        { "type": "filter_group", "settings": { "label": "Industry", "id": "industry", "options": "" } },
+        { "type": "filter_group", "settings": { "label": "Properties", "id": "properties", "options": "" } },
+        { "type": "filter_option", "settings": { "group_id": "product-type", "label": "Large Stickers", "id": "Large Stickers" } },
+        { "type": "filter_option", "settings": { "group_id": "product-type", "label": "Small Stickers", "id": "Small Stickers" } },
+        { "type": "filter_option", "settings": { "group_id": "product-type", "label": "Stickers on Roll", "id": "Stickers on Roll" } },
+        { "type": "filter_option", "settings": { "group_id": "product-type", "label": "Sticker Sheets", "id": "Sticker Sheets" } },
+        { "type": "filter_option", "settings": { "group_id": "shape", "label": "Round", "id": "Round" } },
+        { "type": "filter_option", "settings": { "group_id": "shape", "label": "Square", "id": "Square" } },
+        { "type": "filter_option", "settings": { "group_id": "shape", "label": "Oval", "id": "Oval" } },
+        { "type": "filter_option", "settings": { "group_id": "shape", "label": "Rectangular", "id": "Rectangular" } },
+        { "type": "filter_option", "settings": { "group_id": "shape", "label": "Custom / Contour Cut", "id": "Custom / Contour Cut" } },
+        { "type": "filter_option", "settings": { "group_id": "material", "label": "Vinyl", "id": "Vinyl" } },
+        { "type": "filter_option", "settings": { "group_id": "material", "label": "Paper", "id": "Paper" } },
+        { "type": "filter_option", "settings": { "group_id": "material", "label": "Eco-Friendly", "id": "Eco-Friendly" } },
+        { "type": "filter_option", "settings": { "group_id": "material", "label": "Neon", "id": "Neon" } },
+        { "type": "filter_option", "settings": { "group_id": "material", "label": "Reflective/Luminescent", "id": "Reflective/Luminescent" } },
+        { "type": "filter_option", "settings": { "group_id": "material", "label": "Removable", "id": "Removable" } },
+        { "type": "filter_option", "settings": { "group_id": "material", "label": "3D", "id": "3D" } },
+        { "type": "filter_option", "settings": { "group_id": "material", "label": "Sticky Lettering", "id": "Sticky Lettering" } },
+        { "type": "filter_option", "settings": { "group_id": "material", "label": "Double-Sided", "id": "Double-Sided" } },
+        { "type": "filter_option", "settings": { "group_id": "material", "label": "Large Adhesive Film", "id": "Large Adhesive Film" } },
+        { "type": "filter_option", "settings": { "group_id": "application", "label": "Indoor", "id": "Indoor" } },
+        { "type": "filter_option", "settings": { "group_id": "application", "label": "Outdoor", "id": "Outdoor" } },
+        { "type": "filter_option", "settings": { "group_id": "application", "label": "Car/Vehicle", "id": "Car/Vehicle" } },
+        { "type": "filter_option", "settings": { "group_id": "application", "label": "Walls/Interior", "id": "Walls/Interior" } },
+        { "type": "filter_option", "settings": { "group_id": "application", "label": "Windows/Glass", "id": "Windows/Glass" } },
+        { "type": "filter_option", "settings": { "group_id": "application", "label": "Floors/Asphalt", "id": "Floors/Asphalt" } },
+        { "type": "filter_option", "settings": { "group_id": "application", "label": "Industrial", "id": "Industrial" } },
+        { "type": "filter_option", "settings": { "group_id": "application", "label": "Promotional/Marketing", "id": "Promotional/Marketing" } },
+        { "type": "filter_option", "settings": { "group_id": "industry", "label": "Retail & Shops", "id": "Retail & Shops" } },
+        { "type": "filter_option", "settings": { "group_id": "industry", "label": "Food & Beverage", "id": "Food & Beverage" } },
+        { "type": "filter_option", "settings": { "group_id": "industry", "label": "Automotive/Motorcycles", "id": "Automotive/Motorcycles" } },
+        { "type": "filter_option", "settings": { "group_id": "industry", "label": "Office/Corporate", "id": "Office/Corporate" } },
+        { "type": "filter_option", "settings": { "group_id": "industry", "label": "Event & Promotion", "id": "Event & Promotion" } },
+        { "type": "filter_option", "settings": { "group_id": "properties", "label": "Impact-Resistant", "id": "Impact-Resistant" } },
+        { "type": "filter_option", "settings": { "group_id": "properties", "label": "Magnetic", "id": "Magnetic" } },
+        { "type": "filter_option", "settings": { "group_id": "properties", "label": "Whiteboard", "id": "Whiteboard" } },
+        { "type": "filter_option", "settings": { "group_id": "properties", "label": "Reusable/Removable", "id": "Reusable/Removable" } },
+        { "type": "filter_option", "settings": { "group_id": "properties", "label": "Waterproof/Weatherproof", "id": "Waterproof/Weatherproof" } },
+        { "type": "filter_option", "settings": { "group_id": "properties", "label": "Eco-Friendly/Vegan", "id": "Eco-Friendly/Vegan" } }
+      ]
+    }
+  ],
+  "settings": [
+    { "type": "collection", "id": "collection", "label": "Source collection" },
+    {
+      "type": "select",
+      "id": "products_source",
+      "label": "Products source",
+      "default": "auto",
+      "options": [
+        { "value": "auto", "label": "Auto" },
+        { "value": "blocks", "label": "Manual product tiles" },
+        { "value": "collection", "label": "Shopify collection" },
+        { "value": "both", "label": "Both" }
+      ]
+    },
+    { "type": "number", "id": "product_limit", "label": "Max products", "default": 60 },
+    { "type": "text", "id": "default_category", "label": "Default category id (optional)" },
+    { "type": "text", "id": "fallback_category_label", "label": "Fallback category label (missing product type)", "default": "Miscellaneous" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Browse all products" },
+    { "type": "text", "id": "subheading", "label": "Subheading", "default": "Filter by category, shape, material, application, industry, or properties." },
+    { "type": "text", "id": "filters_title", "label": "Filters panel title", "default": "Filters" },
+    { "type": "text", "id": "product_cta_label", "label": "Product tile CTA label", "default": "View details" },
+    { "type": "checkbox", "id": "show_count", "label": "Show product count", "default": true },
+    { "type": "number", "id": "page_size", "label": "Products per page", "default": 12 },
+    { "type": "text", "id": "default_sort", "label": "Default sort key", "default": "featured" },
+    {
+      "type": "select",
+      "id": "default_view",
+      "label": "Default view",
+      "default": "grid",
+      "options": [
+        { "value": "grid", "label": "Grid" },
+        { "value": "list", "label": "List" }
+      ]
+    },
+    { "type": "checkbox", "id": "show_view_toggle", "label": "Show view toggle", "default": true },
+    { "type": "checkbox", "id": "show_sort", "label": "Show sort dropdown", "default": true },
+    { "type": "checkbox", "id": "show_breadcrumbs", "label": "Show breadcrumbs", "default": true }
+  ],
+  "blocks": [
+    {
+      "type": "product_tile",
+      "name": "Product tile",
+      "settings": [
+        { "type": "text", "id": "bar_label", "label": "Top bar label", "default": "Stickerit" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Die cut stickers" },
+        { "type": "textarea", "id": "desc", "label": "Description", "default": "Custom-shaped stickers, cut to any contour." },
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "url", "id": "link", "label": "Link" },
+        { "type": "text", "id": "price_text", "label": "Price (optional)" },
+        { "type": "text", "id": "provider", "label": "Provider (optional)" },
+        { "type": "text", "id": "category", "label": "Category (optional)" },
+        { "type": "text", "id": "subcategory", "label": "Subcategory (optional)" },
+        { "type": "textarea", "id": "product_type", "label": "Product type filters (one per line)" },
+        { "type": "textarea", "id": "shapes", "label": "Shape filters (one per line)" },
+        { "type": "textarea", "id": "materials", "label": "Material filters (one per line)" },
+        { "type": "textarea", "id": "applications", "label": "Application filters (one per line)" },
+        { "type": "textarea", "id": "industries", "label": "Industry filters (one per line)" },
+        { "type": "textarea", "id": "properties", "label": "Property filters (one per line)" },
+        { "type": "textarea", "id": "tags", "label": "Extra tags (comma or newline)" }
+      ]
+    },
+    {
+      "type": "category",
+      "name": "legacy",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Category name", "default": "Large Stickers" },
+        { "type": "text", "id": "slug", "label": "Category slug/id (optional)", "default": "large-stickers" },
+        { "type": "textarea", "id": "desc", "label": "Description", "default": "Describe this category" },
+        { "type": "textarea", "id": "subcategories", "label": "Subcategories (one per line, Label|slug optional)", "default": "Carwrap|carwrap\nWall|wall\nVinyl|vinyl\nWindow|window\nFloor|floor\nImpact-Resistant|impact-resistant\nMagnetic|magnetic\nWhiteboard|whiteboard\nAsphalt|asphalt" }
+      ]
+    },
+    {
+      "type": "filter_group",
+      "name": "Filter group",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Filter group name", "default": "Product Type" },
+        { "type": "text", "id": "id", "label": "Filter group id (optional)", "default": "product-type" },
+        {
+          "type": "select",
+          "id": "source",
+          "label": "Options source (auto)",
+          "default": "product_type",
+          "options": [
+            { "value": "product_type", "label": "Product type" },
+            { "value": "shapes", "label": "Shape" },
+            { "value": "materials", "label": "Material / Feature" },
+            { "value": "applications", "label": "Application / Use Case" },
+            { "value": "industries", "label": "Industry" },
+            { "value": "properties", "label": "Properties" },
+            { "value": "provider", "label": "Provider" }
+          ]
+        },
+        { "type": "textarea", "id": "options", "label": "Legacy options (one per line)", "default": "Option 1|option-1\nOption 2|option-2" }
+      ]
+    },
+    {
+      "type": "filter_option",
+      "name": "Filter option",
+      "settings": [
+        { "type": "text", "id": "group_id", "label": "Group id", "default": "product-type" },
+        { "type": "text", "id": "label", "label": "Option label", "default": "Large Stickers" },
+        { "type": "text", "id": "id", "label": "Option id (optional)", "default": "Large Stickers" }
+      ]
+    },
+    {
+      "type": "sort_option",
+      "name": "Sort option",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Featured" },
+        { "type": "text", "id": "key", "label": "Key", "default": "featured" },
+        {
+          "type": "select",
+          "id": "mode",
+          "label": "Mode",
+          "default": "featured",
+          "options": [
+            { "value": "featured", "label": "Featured" },
+            { "value": "created_desc", "label": "Newest" },
+            { "value": "price_asc", "label": "Price: Low to high" },
+            { "value": "price_desc", "label": "Price: High to low" },
+            { "value": "title_asc", "label": "Name: A–Z" },
+            { "value": "title_desc", "label": "Name: Z–A" },
+            { "value": "provider_asc", "label": "Provider: A–Z" },
+            { "value": "provider_desc", "label": "Provider: Z–A" },
+            { "value": "rank_asc", "label": "Custom rank (asc)" },
+            { "value": "rank_desc", "label": "Custom rank (desc)" }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "rank_metafield",
+          "label": "Rank metafield (optional)",
+          "info": "Use namespace.key (e.g. custom.featured_rank). Lower numbers appear first."
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

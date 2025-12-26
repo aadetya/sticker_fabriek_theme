@@ -1,0 +1,147 @@
+{{ 'brand.css' | asset_url | stylesheet_tag }}
+
+<section class="sf-surface" style="background:linear-gradient(135deg, {{ section.settings.bg_from }}, {{ section.settings.bg_to }}); color:#fff; position:relative; overflow:hidden; padding:{{ section.settings.padding }}px 0;">
+  <div class="sf-hero__glow" style="position:absolute; inset:0; pointer-events:none; opacity:0.14;">
+    <div style="position:absolute; top:18%; left:10%; width:360px; height:360px; background:#fff; border-radius:50%; filter:blur(120px);"></div>
+    <div style="position:absolute; bottom:12%; right:14%; width:360px; height:360px; background:var(--sf-cta); border-radius:50%; filter:blur(160px);"></div>
+  </div>
+
+	  <div class="sf-hero-floats" aria-hidden="true">
+	    {% for block in section.blocks %}
+	      {% if block.type == 'floating_image' and block.settings.image != blank %}
+	        {% liquid
+          assign x = block.settings.x | default: 50
+          assign y = block.settings.y | default: 50
+          assign w = block.settings.width | default: 220
+          assign rot = block.settings.rotate | default: 0
+	          assign op = block.settings.opacity | default: 100
+	          assign z = block.settings.z | default: 1
+	          assign hide_mobile = block.settings.hide_on_mobile
+	          assign alt_text = block.settings.alt | escape
+	        %}
+	        <div
+	          class="sf-hero-float{% if hide_mobile %} sf-hero-float--desktop{% endif %}"
+	          style="--sf-float-x: {{ x }}%; --sf-float-y: {{ y }}%; --sf-float-w: {{ w }}px; --sf-float-rot: {{ rot }}deg; --sf-float-op: {{ op | divided_by: 100.0 }}; --sf-float-z: {{ z }};"
+	          {{ block.shopify_attributes }}
+	        >
+	          {{ block.settings.image | image_url: width: 1200 | image_tag: class: 'sf-hero-float__img', alt: alt_text, loading: 'lazy' }}
+	        </div>
+	      {% endif %}
+	    {% endfor %}
+	  </div>
+
+  <div style="position:relative; max-width:1200px; margin:0 auto; padding:0 clamp(16px,4vw,48px);">
+    <div class="sf-section-head" style="flex-direction:column; align-items:center; text-align:center;">
+      <div>
+        <div class="sf-section-eyebrow" style="color:#fff; text-transform:uppercase; letter-spacing:0.08em;">{{ section.settings.eyebrow }}</div>
+        <h1 class="sf-section-title" style="color:#fff; font-size:clamp(36px,6vw,64px);">{{ section.settings.heading }}</h1>
+        <p class="sf-section-sub" style="color:rgba(255,255,255,0.88); font-size:18px; max-width:720px; margin:10px auto 0;">{{ section.settings.subheading }}</p>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin-top:18px;">
+        {% if section.settings.cta_label != blank and section.settings.cta_link != blank %}
+          <a class="sf-btn" style="background:var(--sf-cta);" href="{{ section.settings.cta_link }}">{{ section.settings.cta_label }}</a>
+        {% endif %}
+        {% if section.settings.secondary_label != blank and section.settings.secondary_link != blank %}
+          <a class="sf-btn sf-btn--ghost" href="{{ section.settings.secondary_link }}">{{ section.settings.secondary_label }}</a>
+        {% endif %}
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-top:16px;">
+        {% for block in section.blocks %}
+          {% if block.type == 'badge' %}
+            <div class="sf-pill" style="background:rgba(255,255,255,0.18); color:#fff; border:1px solid rgba(255,255,255,0.25); display:inline-flex; gap:6px; align-items:center;">
+              {% if block.settings.icon != blank %}{{ block.settings.icon }}{% endif %} {{ block.settings.text }}
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+
+	    {% if section.settings.hero_image != blank %}
+	      <div style="margin-top:24px; display:flex; justify-content:center;">
+	        {% assign hero_alt_text = section.settings.hero_image_alt | escape %}
+	        {{ section.settings.hero_image | image_url: width: 960 | image_tag: class: 'sf-hero__image', alt: hero_alt_text }}
+	      </div>
+	    {% endif %}
+	  </div>
+	</section>
+
+{% stylesheet %}
+  .sf-hero-floats {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .sf-hero-float {
+    position: absolute;
+    left: var(--sf-float-x, 50%);
+    top: var(--sf-float-y, 50%);
+    width: var(--sf-float-w, 220px);
+    transform: translate(-50%, -50%) rotate(var(--sf-float-rot, 0deg));
+    opacity: var(--sf-float-op, 1);
+    z-index: var(--sf-float-z, 1);
+    filter: drop-shadow(0 18px 30px rgb(0 0 0 / 0.16));
+  }
+
+  .sf-hero-float__img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 18px;
+  }
+
+  @media (max-width: 749px) {
+    .sf-hero-float--desktop {
+      display: none;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Hero (Figma style)",
+  "presets": [
+    { "name": "Hero (Figma style)" }
+  ],
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Sticker Fabriek" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Premium Custom Stickers & Labels" },
+    { "type": "textarea", "id": "subheading", "label": "Subheading", "default": "Professional quality stickers for every application. From promotional materials to vehicle wraps, we deliver excellence across Europe." },
+    { "type": "text", "id": "cta_label", "label": "Primary CTA label", "default": "Browse all products" },
+    { "type": "url", "id": "cta_link", "label": "Primary CTA link" },
+    { "type": "text", "id": "secondary_label", "label": "Secondary CTA label", "default": "Get custom quote" },
+    { "type": "url", "id": "secondary_link", "label": "Secondary CTA link" },
+    { "type": "image_picker", "id": "hero_image", "label": "Hero image" },
+    { "type": "text", "id": "hero_image_alt", "label": "Hero image alt text" },
+    { "type": "range", "id": "padding", "min": 40, "max": 120, "step": 4, "default": 80, "label": "Vertical padding (px)" },
+    { "type": "color", "id": "bg_from", "label": "Background gradient start", "default": "#6CB8A3" },
+    { "type": "color", "id": "bg_to", "label": "Background gradient end", "default": "#5ba693" }
+  ],
+  "blocks": [
+    {
+      "type": "badge",
+      "name": "Trust badge",
+      "settings": [
+        { "type": "text", "id": "icon", "label": "Icon (emoji/text)", "default": "⭐" },
+        { "type": "text", "id": "text", "label": "Text", "default": "Since 1995" }
+      ]
+    },
+    {
+      "type": "floating_image",
+      "name": "Floating image",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "alt", "label": "Alt text" },
+        { "type": "checkbox", "id": "hide_on_mobile", "label": "Hide on mobile", "default": true },
+        { "type": "range", "id": "width", "label": "Width (px)", "min": 120, "max": 520, "step": 10, "default": 240 },
+        { "type": "range", "id": "x", "label": "X position (%)", "min": 0, "max": 100, "step": 1, "default": 78 },
+        { "type": "range", "id": "y", "label": "Y position (%)", "min": 0, "max": 100, "step": 1, "default": 55 },
+        { "type": "range", "id": "rotate", "label": "Rotation (deg)", "min": -25, "max": 25, "step": 1, "default": -6 },
+        { "type": "range", "id": "opacity", "label": "Opacity (%)", "min": 10, "max": 100, "step": 5, "default": 100 },
+        { "type": "range", "id": "z", "label": "Layer (z-index)", "min": 0, "max": 10, "step": 1, "default": 2 }
+      ]
+    }
+  ]
+}
+{% endschema %}

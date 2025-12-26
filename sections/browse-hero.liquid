@@ -1,0 +1,144 @@
+{{ 'brand.css' | asset_url | stylesheet_tag }}
+
+<section class="browse-hero sf-surface">
+  <div class="browse-hero__wrap">
+	    <div class="browse-hero__text">
+	      <p class="browse-hero__eyebrow">{{ section.settings.eyebrow }}</p>
+	      <h1 class="browse-hero__title">{{ section.settings.heading }}</h1>
+	      <p class="browse-hero__desc">{{ section.settings.subheading }}</p>
+      <div class="browse-hero__actions">
+        <a class="browse-hero__btn" href="{{ section.settings.browse_link }}">{{ section.settings.browse_label }}</a>
+        {% if section.settings.secondary_label != blank and section.settings.secondary_link != blank %}
+          <a class="browse-hero__ghost" href="{{ section.settings.secondary_link }}">{{ section.settings.secondary_label }}</a>
+        {% endif %}
+      </div>
+      {% assign highlight_tags = section.settings.highlight_tags | split: ',' %}
+      <div class="browse-hero__chips">
+        {% for tag in highlight_tags %}
+          {% assign t = tag | strip %}
+          {% if t != blank %}
+            <span class="browse-hero__chip">{{ t }}</span>
+          {% endif %}
+	        {% endfor %}
+	      </div>
+	    </div>
+	    <div class="browse-hero__art" style="--bh-art-w: {{ section.settings.art_image_width }}px;">
+	      <div class="browse-hero__bubble browse-hero__bubble--1"></div>
+	      <div class="browse-hero__bubble browse-hero__bubble--2"></div>
+	      <div class="browse-hero__bubble browse-hero__bubble--3"></div>
+	      {% if section.settings.art_image != blank %}
+	        {% assign art_alt_text = section.settings.art_image_alt | escape %}
+	        <div class="browse-hero__artImage">
+	          {{ section.settings.art_image | image_url: width: 1400 | image_tag: class: 'browse-hero__img', alt: art_alt_text, loading: 'lazy' }}
+	        </div>
+	      {% endif %}
+	    </div>
+	  </div>
+	</section>
+
+<style>
+.browse-hero{
+  background: var(--sf-bg,#FBF4E9);
+  background:linear-gradient(135deg, color-mix(in srgb, var(--sf-accent,#6CB8A3) 34%, var(--sf-bg,#FBF4E9)), var(--sf-bg,#FBF4E9));
+  padding:56px clamp(16px,4vw,48px);
+}
+.browse-hero__wrap{
+  max-width:1200px;
+  margin:0 auto;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+  gap:24px;
+  align-items:center;
+}
+.browse-hero__eyebrow{
+  text-transform:uppercase;
+  letter-spacing:0.08em;
+  font-weight:800;
+  color:var(--sf-ink-strong,#1C1C1A);
+  margin:0 0 10px;
+}
+.browse-hero__title{
+  margin:0 0 12px;
+  font-size:clamp(32px,4vw,48px);
+  line-height:1.05;
+  color:var(--sf-ink-strong,#1C1C1A);
+}
+.browse-hero__desc{
+  margin:0 0 16px;
+  color:rgba(0,0,0,0.72);
+  max-width:54ch;
+}
+.browse-hero__actions{ display:flex; flex-wrap:wrap; gap:12px; margin:16px 0; }
+.browse-hero__btn{
+  background:var(--sf-cta,#2E244F);
+  color:#fff;
+  padding:12px 18px;
+  border-radius:12px;
+  font-weight:800;
+  text-decoration:none;
+}
+.browse-hero__ghost{
+  background:var(--sf-nav,#EFE9DB);
+  color:var(--sf-ink-strong,#1C1C1A);
+  padding:12px 16px;
+  border-radius:12px;
+  font-weight:700;
+  text-decoration:none;
+}
+	.browse-hero__chips{ display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+	.browse-hero__chip{
+	  padding:6px 10px;
+	  border-radius:999px;
+	  background:#fff;
+	  border:1px solid rgba(11,11,43,0.08);
+	  font-weight:700;
+	  color:#0b0b2b;
+	}
+	.browse-hero__art{ position:relative; min-height:280px; display:flex; justify-content:flex-end; align-items:center; }
+	.browse-hero__bubble{
+	  position:absolute;
+	  border-radius:50%;
+	  filter:blur(0px);
+	  z-index:1;
+	}
+	.browse-hero__bubble--1{ width:180px; height:180px; background:color-mix(in srgb, var(--sf-accent,#6CB8A3) 55%, transparent); top:8%; left:6%; }
+	.browse-hero__bubble--2{ width:140px; height:140px; background:color-mix(in srgb, var(--sf-cta,#2E244F) 22%, transparent); top:26%; right:8%; }
+	.browse-hero__bubble--3{ width:90px; height:90px; background:rgba(255,255,255,0.7); bottom:10%; left:25%; }
+
+	.browse-hero__artImage{
+	  position:relative;
+	  z-index:2;
+	  width:min(100%, var(--bh-art-w, 520px));
+	  max-width: 640px;
+	}
+
+	.browse-hero__img{
+	  width:100%;
+	  height:auto;
+	  display:block;
+	  border-radius: 22px;
+	  box-shadow: 0 26px 64px rgba(0,0,0,0.16);
+	}
+	</style>
+
+{% schema %}
+{
+  "name": "Browse hero",
+  "presets": [
+    { "name": "Browse hero" }
+  ],
+	  "settings": [
+	    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Sticker webstore" },
+	    { "type": "text", "id": "heading", "label": "Heading", "default": "All stickers & labels in one catalog" },
+	    { "type": "text", "id": "subheading", "label": "Subheading", "default": "Browse Stickerit and OnlinePrinters products, filter by shape, material, and more." },
+	    { "type": "image_picker", "id": "art_image", "label": "Right-side image" },
+	    { "type": "text", "id": "art_image_alt", "label": "Right-side image alt text" },
+	    { "type": "range", "id": "art_image_width", "label": "Right-side image width (px)", "min": 240, "max": 760, "step": 20, "default": 520 },
+	    { "type": "url", "id": "browse_link", "label": "Browse link" },
+	    { "type": "text", "id": "browse_label", "label": "Browse label", "default": "Browse catalog" },
+	    { "type": "text", "id": "secondary_label", "label": "Secondary label", "default": "See materials" },
+	    { "type": "url", "id": "secondary_link", "label": "Secondary link" },
+    { "type": "text", "id": "highlight_tags", "label": "Highlight tags (comma separated)", "default": "Custom, Eco, Fast shipping" }
+  ]
+}
+{% endschema %}

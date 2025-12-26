@@ -1,0 +1,37 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "browse-hero",
+      "settings": {
+        "eyebrow": "Pick a subcategory",
+        "heading": "Subcategories",
+        "subheading": "Choose the subcategory that fits your use-case, then see products.",
+        "browse_label": "Browse all",
+        "browse_link": "/pages/browse",
+        "secondary_label": "Back to categories",
+        "secondary_link": "/"
+      }
+    },
+    "subcats": {
+      "type": "catalog-subcategories",
+      "settings": {
+        "eyebrow": "Subcategories",
+        "heading": "Where do you want to go?",
+        "subheading": "Click a subcategory to see its products."
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "subcats"
+  ]
+}

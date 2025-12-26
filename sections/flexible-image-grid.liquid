@@ -1,0 +1,282 @@
+<section class="sf-surface">
+  <div
+    class="sf-mosaic"
+    style="
+      --sf-mosaic-gap: {{ section.settings.gap }}px;
+      --sf-mosaic-row: {{ section.settings.row_height }}px;
+      --sf-mosaic-cols: {{ section.settings.columns_desktop }};
+      padding: {{ section.settings.padding }}px 0;
+    "
+  >
+    <div class="sf-mosaic__inner">
+      {% if section.settings.eyebrow != blank or section.settings.heading != blank or section.settings.subheading != blank %}
+        <div class="sf-section-head">
+          <div>
+            {% if section.settings.eyebrow != blank %}
+              <p class="sf-section-eyebrow">{{ section.settings.eyebrow }}</p>
+            {% endif %}
+            {% if section.settings.heading != blank %}
+              <h2 class="sf-section-title">{{ section.settings.heading }}</h2>
+            {% endif %}
+            {% if section.settings.subheading != blank %}
+              <p class="sf-section-sub">{{ section.settings.subheading }}</p>
+            {% endif %}
+          </div>
+          {% if section.settings.cta_label != blank and section.settings.cta_link != blank %}
+            <a class="sf-btn" href="{{ section.settings.cta_link }}">{{ section.settings.cta_label }}</a>
+          {% endif %}
+        </div>
+      {% endif %}
+
+      <div class="sf-mosaic__grid">
+        {% for block in section.blocks %}
+          {% liquid
+            assign col = block.settings.col_span_desktop | default: 4
+            assign row = block.settings.row_span_desktop | default: 3
+            assign col_m = block.settings.col_span_mobile | default: 4
+            assign row_m = block.settings.row_span_mobile | default: 3
+          %}
+
+	          {% case block.type %}
+	            {% when 'image' %}
+	              {% liquid
+	                assign link = block.settings.link
+	                assign tag = 'div'
+	                assign alt_text = block.settings.alt | escape
+	                if link != blank
+	                  assign tag = 'a'
+	                endif
+	              %}
+              <{{ tag }}
+                class="sf-mosaic__item sf-mosaic__item--image"
+                style="--sf-col: {{ col }}; --sf-row: {{ row }}; --sf-col-m: {{ col_m }}; --sf-row-m: {{ row_m }};"
+                {% if link != blank %}
+                  href="{{ link }}"
+                {% endif %}
+	                {{ block.shopify_attributes }}
+	              >
+	                {% if block.settings.image != blank %}
+	                  {{ block.settings.image | image_url: width: 1600 | image_tag: class: 'sf-mosaic__img', alt: alt_text, loading: 'lazy' }}
+	                {% else %}
+	                  <div class="sf-mosaic__placeholder"></div>
+	                {% endif %}
+
+                {% if block.settings.caption != blank %}
+                  <div class="sf-mosaic__caption">
+                    <span>{{ block.settings.caption }}</span>
+                  </div>
+                {% endif %}
+              </{{ tag }}>
+
+            {% when 'text' %}
+              <div
+                class="sf-mosaic__item sf-mosaic__item--text"
+                style="--sf-col: {{ col }}; --sf-row: {{ row }}; --sf-col-m: {{ col_m }}; --sf-row-m: {{ row_m }};"
+                {{ block.shopify_attributes }}
+              >
+                {% if block.settings.kicker != blank %}
+                  <p class="sf-mosaic__kicker">{{ block.settings.kicker }}</p>
+                {% endif %}
+                {% if block.settings.title != blank %}
+                  <h3 class="sf-mosaic__title">{{ block.settings.title }}</h3>
+                {% endif %}
+                {% if block.settings.text != blank %}
+                  <div class="sf-mosaic__text">{{ block.settings.text }}</div>
+                {% endif %}
+                {% if block.settings.button_label != blank and block.settings.button_link != blank %}
+                  <a class="sf-btn" href="{{ block.settings.button_link }}">{{ block.settings.button_label }}</a>
+                {% endif %}
+              </div>
+          {% endcase %}
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .sf-mosaic__inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 clamp(16px, 4vw, 48px);
+  }
+
+  .sf-mosaic__grid {
+    display: grid;
+    gap: var(--sf-mosaic-gap, 16px);
+    grid-template-columns: repeat(var(--sf-mosaic-cols, 12), minmax(0, 1fr));
+    grid-auto-rows: var(--sf-mosaic-row, 72px);
+    grid-auto-flow: dense;
+  }
+
+  .sf-mosaic__item {
+    grid-column: span var(--sf-col, 4);
+    grid-row: span var(--sf-row, 3);
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid rgb(var(--sf-ink-rgb) / 0.10);
+    background: rgb(255 255 255 / 1);
+    box-shadow: 0 10px 30px rgb(0 0 0 / 0.04);
+    position: relative;
+    color: var(--sf-ink-strong);
+    text-decoration: none;
+    display: grid;
+    transform: translateY(0);
+    transition:
+      transform 180ms var(--animation-easing, ease),
+      box-shadow 180ms var(--animation-easing, ease),
+      border-color 180ms var(--animation-easing, ease);
+  }
+
+  .sf-mosaic__item--image:hover,
+  .sf-mosaic__item--image:focus-visible {
+    transform: translateY(-3px);
+    border-color: rgb(var(--sf-accent-rgb) / 0.40);
+    box-shadow: 0 16px 44px rgb(0 0 0 / 0.10);
+  }
+
+  .sf-mosaic__item--image:hover .sf-mosaic__caption,
+  .sf-mosaic__item--image:focus-visible .sf-mosaic__caption {
+    border-color: rgb(var(--sf-accent-rgb) / 0.38);
+    box-shadow: 0 14px 34px rgb(0 0 0 / 0.12);
+  }
+
+  .sf-mosaic__item--text {
+    padding: 18px;
+    align-content: start;
+    gap: 10px;
+    background: rgb(var(--sf-nav-rgb) / 0.65);
+  }
+
+  .sf-mosaic__kicker {
+    margin: 0;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    color: var(--sf-ink-strong);
+    font-family: var(--sf-font-display);
+  }
+
+  .sf-mosaic__title {
+    margin: 0;
+    font-family: var(--sf-font-display);
+    font-weight: 900;
+    font-size: clamp(20px, 2.2vw, 28px);
+  }
+
+  .sf-mosaic__text {
+    color: rgb(var(--sf-ink-rgb) / 0.85);
+  }
+
+  .sf-mosaic__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .sf-mosaic__placeholder {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgb(var(--sf-accent-rgb) / 0.25), rgb(var(--sf-cta-rgb) / 0.12));
+  }
+
+  .sf-mosaic__caption {
+    position: absolute;
+    left: 12px;
+    bottom: 12px;
+    right: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    background: rgb(var(--sf-bg-rgb) / 0.92);
+    border: 1px solid rgb(var(--sf-ink-rgb) / 0.10);
+    font-weight: 800;
+    color: var(--sf-ink-strong);
+    backdrop-filter: blur(8px);
+  }
+
+  @media (max-width: 749px) {
+    .sf-mosaic__grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-auto-rows: calc(var(--sf-mosaic-row, 72px) * 0.9);
+    }
+
+    .sf-mosaic__item {
+      grid-column: span var(--sf-col-m, 4);
+      grid-row: span var(--sf-row-m, 3);
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Flexible image grid",
+  "presets": [
+    {
+      "name": "Flexible image grid (collage)",
+      "blocks": [
+        { "type": "image", "settings": { "col_span_desktop": 6, "row_span_desktop": 5, "col_span_mobile": 4, "row_span_mobile": 4, "caption": "New arrivals" } },
+        { "type": "image", "settings": { "col_span_desktop": 6, "row_span_desktop": 5, "col_span_mobile": 4, "row_span_mobile": 4, "caption": "Sticker packs" } },
+        { "type": "text", "settings": { "col_span_desktop": 12, "row_span_desktop": 3, "col_span_mobile": 4, "row_span_mobile": 3, "kicker": "Need help?", "title": "Pick the right product in minutes", "text": "<p>Use our header filters or browse page to find the perfect sticker for your use-case.</p>", "button_label": "Browse all", "button_link": "/pages/browse" } }
+      ]
+    },
+    {
+      "name": "Flexible image grid (4-up)",
+      "blocks": [
+        { "type": "image", "settings": { "col_span_desktop": 3, "row_span_desktop": 4, "col_span_mobile": 2, "row_span_mobile": 3, "caption": "Indoor" } },
+        { "type": "image", "settings": { "col_span_desktop": 3, "row_span_desktop": 4, "col_span_mobile": 2, "row_span_mobile": 3, "caption": "Outdoor" } },
+        { "type": "image", "settings": { "col_span_desktop": 3, "row_span_desktop": 4, "col_span_mobile": 2, "row_span_mobile": 3, "caption": "Vinyl" } },
+        { "type": "image", "settings": { "col_span_desktop": 3, "row_span_desktop": 4, "col_span_mobile": 2, "row_span_mobile": 3, "caption": "Eco-friendly" } }
+      ]
+    }
+  ],
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "text", "id": "heading", "label": "Heading" },
+    { "type": "textarea", "id": "subheading", "label": "Subheading" },
+    { "type": "text", "id": "cta_label", "label": "CTA label" },
+    { "type": "url", "id": "cta_link", "label": "CTA link" },
+
+    { "type": "range", "id": "padding", "label": "Vertical padding (px)", "min": 24, "max": 120, "step": 4, "default": 48 },
+    { "type": "range", "id": "gap", "label": "Grid gap (px)", "min": 8, "max": 28, "step": 2, "default": 16 },
+    { "type": "range", "id": "row_height", "label": "Row height (px)", "min": 48, "max": 120, "step": 4, "default": 72 },
+    { "type": "range", "id": "columns_desktop", "label": "Columns (desktop)", "min": 6, "max": 12, "step": 1, "default": 12 }
+  ],
+  "blocks": [
+    {
+      "type": "image",
+      "name": "Image tile",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "alt", "label": "Alt text" },
+        { "type": "url", "id": "link", "label": "Link" },
+        { "type": "text", "id": "caption", "label": "Caption" },
+        { "type": "range", "id": "col_span_desktop", "label": "Column span (desktop)", "min": 1, "max": 12, "step": 1, "default": 4 },
+        { "type": "range", "id": "row_span_desktop", "label": "Row span (desktop)", "min": 1, "max": 10, "step": 1, "default": 4 },
+        { "type": "range", "id": "col_span_mobile", "label": "Column span (mobile)", "min": 1, "max": 4, "step": 1, "default": 4 },
+        { "type": "range", "id": "row_span_mobile", "label": "Row span (mobile)", "min": 1, "max": 10, "step": 1, "default": 4 }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "Text tile",
+      "settings": [
+        { "type": "text", "id": "kicker", "label": "Kicker" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Add a headline" },
+        { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Add supporting copy here.</p>" },
+        { "type": "text", "id": "button_label", "label": "Button label" },
+        { "type": "url", "id": "button_link", "label": "Button link" },
+        { "type": "range", "id": "col_span_desktop", "label": "Column span (desktop)", "min": 1, "max": 12, "step": 1, "default": 6 },
+        { "type": "range", "id": "row_span_desktop", "label": "Row span (desktop)", "min": 1, "max": 10, "step": 1, "default": 4 },
+        { "type": "range", "id": "col_span_mobile", "label": "Column span (mobile)", "min": 1, "max": 4, "step": 1, "default": 4 },
+        { "type": "range", "id": "row_span_mobile", "label": "Row span (mobile)", "min": 1, "max": 10, "step": 1, "default": 4 }
+      ]
+    }
+  ]
+}
+{% endschema %}

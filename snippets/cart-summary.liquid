@@ -1,0 +1,242 @@
+{%- doc -%}
+  Renders the cart summary totals.
+
+  @param {string} [accelerated_checkout_buttons_layout] - { 'vertical' } Forced layout of the additional checkout buttons, instead of relying on platform's layout.
+{%- enddoc -%}
+
+<div class="cart__summary-totals">
+  {% # We need to keep this node in place to allow morphing to work properly # %}
+  <div class="cart__original-total-container cart-primary-typography">
+    {%- if cart.cart_level_discount_applications.size > 0 -%}
+      <span class="cart__summary-item cart__original-total">
+        <span class="cart__original-total-label">{{ 'content.cart_subtotal' | t }}</span>
+        <span class="cart__original-total-value cart-secondary-typography">
+          {{- cart.original_total_price | money -}}
+        </span>
+      </span>
+      <div class="cart__summary-discounts">
+        <ul
+          class="discounts list-unstyled"
+          role="list"
+          aria-label="{{ 'content.discounts' | t }}"
+        >
+          {%- for discount in cart.cart_level_discount_applications -%}
+            <li class="cart__summary-item cart__discount">
+              <span class="cart__discount-label">
+                {{- 'icon-discount.svg' | inline_asset_content -}}
+                {{ discount.title | escape }}
+              </span>
+              <span class="cart__discount-value cart-secondary-typography"
+                >-{{ discount.total_allocated_amount | money -}}
+              </span>
+            </li>
+          {%- endfor -%}
+        </ul>
+      </div>
+    {%- endif -%}
+  </div>
+
+  {% if settings.show_cart_note or settings.show_add_discount_code %}
+    <div class="cart-actions">
+      {% if settings.show_cart_note %}
+        {% render 'cart-note' %}
+      {% endif %}
+      {% if settings.show_cart_note and settings.show_add_discount_code %}
+        <div class="cart-actions__divider"></div>
+      {% endif %}
+      {% if settings.show_add_discount_code %}
+        {% render 'cart-discount', section_id: section.id %}
+      {% endif %}
+    </div>
+  {% endif %}
+
+	  {%- liquid
+	    assign provider_quote_total_cents = 0
+	    assign provider_shopify_total_cents = 0
+	    assign provider_currency = ''
+
+		    for item in cart.items
+		      assign provider_raw = item.properties['_provider'] | default: item.properties['Provider'] | downcase
+		      assign has_provider_marker = false
+		      if provider_raw contains 'sticker' or provider_raw contains 'opconnect' or provider_raw contains 'op.connect' or provider_raw contains 'probo'
+		        assign has_provider_marker = true
+		      endif
+			      assign has_quote_marker = false
+			      if item.properties['_proxy_base'] != blank
+			        assign has_quote_marker = true
+			      elsif item.properties['_grand_total_cents'] != blank
+			        assign has_quote_marker = true
+			      elsif item.properties['_grand_total'] != blank or item.properties['_product_total'] != blank
+			        assign has_quote_marker = true
+			      elsif item.properties['StickerIt quoted total inc tax'] != blank or item.properties['OP total'] != blank or item.properties['Probo quoted total'] != blank
+			        assign has_quote_marker = true
+		      endif
+
+		      if has_provider_marker or has_quote_marker
+		        assign provider_shopify_total_cents = provider_shopify_total_cents | plus: item.final_line_price
+		        assign unit_cents = item.properties['_grand_total_cents']
+		
+		        if unit_cents == blank
+		          assign product_cents = item.properties['_product_total_cents']
+		          assign ship_cents = item.properties['_shipping_total_cents']
+		
+		          if product_cents == blank
+		            assign product_raw = item.properties['_product_total'] | default: item.properties['StickerIt quoted total inc tax'] | default: item.properties['OP total'] | default: item.properties['Probo quoted total'] | default: ''
+		            assign product_raw = product_raw | replace: ',', '.' | replace: '€', '' | replace: '$', '' | replace: '£', '' | strip
+		            assign product_parts = product_raw | split: '.'
+		            assign product_whole = product_parts[0] | plus: 0
+		            assign product_frac = '00'
+	            if product_parts.size > 1
+	              assign product_frac = product_parts[1] | append: '00' | slice: 0, 2
+	            endif
+	            assign product_cents = product_whole | times: 100 | plus: product_frac | plus: 0
+	          endif
+	
+	          if ship_cents == blank
+	            assign ship_raw = item.properties['_shipping_total'] | default: item.properties['Shipping total'] | default: ''
+	            assign ship_raw = ship_raw | replace: ',', '.' | replace: '€', '' | replace: '$', '' | replace: '£', '' | strip
+	            assign ship_parts = ship_raw | split: '.'
+	            assign ship_whole = ship_parts[0] | plus: 0
+	            assign ship_frac = '00'
+	            if ship_parts.size > 1
+	              assign ship_frac = ship_parts[1] | append: '00' | slice: 0, 2
+	            endif
+	            assign ship_cents = ship_whole | times: 100 | plus: ship_frac | plus: 0
+	          endif
+	
+	          assign grand_raw = item.properties['_grand_total'] | default: ''
+	          if grand_raw != blank
+	            assign grand_raw = grand_raw | replace: ',', '.' | replace: '€', '' | replace: '$', '' | replace: '£', '' | strip
+	            assign grand_parts = grand_raw | split: '.'
+	            assign grand_whole = grand_parts[0] | plus: 0
+	            assign grand_frac = '00'
+	            if grand_parts.size > 1
+	              assign grand_frac = grand_parts[1] | append: '00' | slice: 0, 2
+	            endif
+	            assign unit_cents = grand_whole | times: 100 | plus: grand_frac | plus: 0
+	          else
+	            assign unit_cents = product_cents | plus: ship_cents
+	          endif
+	        endif
+	
+	        assign unit_cents_num = unit_cents | plus: 0
+	        assign line_cents = unit_cents_num | times: item.quantity
+		        assign provider_quote_total_cents = provider_quote_total_cents | plus: line_cents
+
+		        if provider_currency == blank
+		          assign provider_currency = item.properties['_currency'] | default: item.properties['StickerIt currency'] | default: item.properties['OP currency'] | default: '' | upcase
+		        endif
+		      endif
+	    endfor
+
+    if provider_quote_total_cents > 0
+      assign adjusted_total_cents = cart.total_price | minus: provider_shopify_total_cents | plus: provider_quote_total_cents
+      assign provider_symbol = '€'
+      if provider_currency == 'USD'
+        assign provider_symbol = '$'
+      elsif provider_currency == 'GBP'
+        assign provider_symbol = '£'
+      endif
+      assign adjusted_amount = adjusted_total_cents | money_without_currency
+      assign total_price = provider_symbol | append: adjusted_amount
+    else
+      if settings.currency_code_enabled_cart_total
+        assign total_price = cart.total_price | money_with_currency
+      else
+        assign total_price = cart.total_price | money
+      endif
+    endif
+  -%}
+
+  <div class="cart__total-container">
+    <span
+      class="cart__summary-item cart__total"
+      role="status"
+    >
+      <span class="cart__total-label cart-primary-typography">{{ 'content.cart_estimated_total' | t }}</span>
+      <text-component
+        ref="cartTotal"
+        value="{{ total_price | strip_html }}"
+        class="cart__total-value cart-secondary-typography"
+        {% comment %} Used by payment_terms web component {% endcomment %}
+        data-cart-subtotal
+        data-si-cart-total
+      >
+        {{ total_price }}
+      </text-component>
+    </span>
+    {% if settings.show_installments %}
+      <span class="cart__summary-item cart__installments">
+        {% form 'cart', cart %}
+          {{ form | payment_terms }}
+        {% endform %}
+      </span>
+    {% endif %}
+    <div class="cart__summary-item tax-note cart-primary-typography">
+      {% render 'tax-info', has_discounts_enabled: settings.show_add_discount_code %}
+    </div>
+  </div>
+</div>
+
+<div class="cart__ctas">
+  {%- liquid
+    assign si_provider_checkout = false
+    if provider_quote_total_cents > 0
+      assign si_provider_checkout = true
+    endif
+  -%}
+  <button
+    type="{% if si_provider_checkout %}button{% else %}submit{% endif %}"
+    id="checkout"
+    class="cart__checkout-button button"
+    name="checkout"
+    data-si-provider-checkout="{% if si_provider_checkout %}1{% else %}0{% endif %}"
+    {% if cart == empty %}
+      disabled
+    {% endif %}
+    form="cart-form"
+  >
+    {{ 'content.checkout' | t }}
+  </button>
+
+  {%- comment -%}
+    Provider-priced items must go through our draft-order checkout redirect so totals match quotes.
+    Hide accelerated checkout buttons (Shop Pay, Apple Pay, etc) when provider items are present,
+    otherwise customers could bypass price overrides.
+  {%- endcomment -%}
+  {% if provider_quote_total_cents == 0 and additional_checkout_buttons and settings.show_accelerated_checkout_buttons %}
+    <div
+      class="
+        additional-checkout-buttons
+        {% if accelerated_checkout_buttons_layout == 'vertical' %}additional-checkout-buttons--vertical{% endif %}
+      "
+    >
+      {{ content_for_additional_checkout_buttons }}
+    </div>
+  {% endif %}
+</div>
+
+{% stylesheet %}
+  .cart-actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-sm);
+    border-block: 1px solid var(--color-border);
+    padding-block: var(--padding-sm);
+    margin-block-start: var(--margin-3xs);
+  }
+
+  .cart-actions__divider {
+    border-block-start: 1px solid var(--color-border);
+  }
+
+  .cart__summary-totals:not(:has(.cart-actions)) {
+    margin-block-start: var(--margin-3xs);
+    border-block-start: 1px solid var(--color-border);
+    padding-block-start: var(--margin-xl);
+  }
+
+  .cart__installments {
+    color: var(--color-foreground);
+  }
+{% endstylesheet %}

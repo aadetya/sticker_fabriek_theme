@@ -1,0 +1,29 @@
+{
+  "parentToken": "HEX",
+  "parentTokens": [
+    {
+      "token": "HEX",
+      "label": "70 µm Hexis-folie"
+    }
+  ],
+  "delimiter": "...",
+  "defaultSize": "PAAFF40",
+  "sizes": {
+    "PAAFF40": {
+      "label": "Sticky lettering",
+      "dimensions": "Custom",
+      "deepLinkBase": "https://www.onlineprinters.nl/p/plakletters",
+      "defaultQty": 1,
+      "customFormat": {
+        "unit": "cm",
+        "step": 0.1,
+        "minWidth": 5,
+        "maxWidth": 120,
+        "minLength": 5,
+        "maxLength": 120,
+        "widthParam": "ws_areaproduct_width_PAAFF40",
+        "lengthParam": "ws_areaproduct_length_PAAFF40"
+      }
+    }
+  }
+}

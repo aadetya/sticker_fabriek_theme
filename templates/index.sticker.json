@@ -1,0 +1,272 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "home-hero-figma",
+      "blocks": {
+        "b1": {
+          "type": "badge",
+          "settings": {
+            "icon": "⭐",
+            "text": "Since 1995"
+          }
+        },
+        "b2": {
+          "type": "badge",
+          "settings": {
+            "icon": "⚡",
+            "text": "Fast production"
+          }
+        },
+        "b3": {
+          "type": "badge",
+          "settings": {
+            "icon": "🛠️",
+            "text": "Custom everything"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3"
+      ],
+      "settings": {
+        "eyebrow": "Sticker Fabriek",
+        "heading": "Stickers, labels & packs — built with you",
+        "subheading": "Start from a category, move to a subcategory, then pick your product. Stickerit + OnlinePrinters in one place.",
+        "cta_label": "Browse all products",
+        "cta_link": "/pages/browse",
+        "secondary_label": "Get a custom quote",
+        "secondary_link": "/pages/contact",
+        "hero_image_alt": "",
+        "padding": 84,
+        "bg_from": "#6CB8A3",
+        "bg_to": "#5BA693"
+      }
+    },
+    "features": {
+      "type": "feature-grid",
+      "blocks": {
+        "f1": {
+          "type": "feature",
+          "settings": {
+            "icon_text": "🏆",
+            "title": "Premium quality",
+            "desc": "Industry-leading materials from trusted suppliers."
+          }
+        },
+        "f2": {
+          "type": "feature",
+          "settings": {
+            "icon_text": "⚡",
+            "title": "Fast delivery",
+            "desc": "3–5 day delivery with express options."
+          }
+        },
+        "f3": {
+          "type": "feature",
+          "settings": {
+            "icon_text": "🛠️",
+            "title": "Custom everything",
+            "desc": "Any shape, size, finish, and quantity."
+          }
+        },
+        "f4": {
+          "type": "feature",
+          "settings": {
+            "icon_text": "💬",
+            "title": "Human support",
+            "desc": "Talk to a specialist anytime."
+          }
+        }
+      },
+      "block_order": [
+        "f1",
+        "f2",
+        "f3",
+        "f4"
+      ],
+      "settings": {
+        "eyebrow": "Why choose us",
+        "heading": "Premium quality, easy workflows",
+        "subheading": "Top-tier materials, quick turnarounds, and expert guidance for every job."
+      }
+    },
+    "categories": {
+      "type": "catalog-categories",
+      "blocks": {
+        "cat1": {
+          "type": "category",
+          "settings": {
+            "pill": "Large format",
+            "title": "Large Stickers",
+            "desc": "Walls, windows, floors, vehicles. Big impact prints.",
+            "link": "/pages/large-stickers"
+          }
+        },
+        "cat2": {
+          "type": "category",
+          "settings": {
+            "pill": "Promo",
+            "title": "Small Stickers",
+            "desc": "Promotional and industrial stickers for branding and marketing.",
+            "link": "/pages/small-stickers"
+          }
+        },
+        "cat3": {
+          "type": "category",
+          "settings": {
+            "pill": "Rolls",
+            "title": "Stickers on Roll",
+            "desc": "Labels and stickers on roll for packaging and products.",
+            "link": "/pages/stickers-on-roll"
+          }
+        },
+        "cat4": {
+          "type": "category",
+          "settings": {
+            "pill": "Sheets",
+            "title": "Sticker Sheets",
+            "desc": "Multiple stickers on sheets for collections and distribution.",
+            "link": "/pages/sticker-sheets"
+          }
+        }
+      },
+      "block_order": [
+        "cat1",
+        "cat2",
+        "cat3",
+        "cat4"
+      ],
+      "settings": {
+        "eyebrow": "Shop by category",
+        "heading": "Pick your category",
+        "subheading": "Large format, small format, rolls, sheets — start here.",
+        "cta_label": "Browse all",
+        "cta_link": "/pages/browse"
+      }
+    },
+    "mosaic": {
+      "type": "flexible-image-grid",
+      "blocks": {
+        "shape_custom": {
+          "type": "image",
+          "settings": {
+            "alt": "",
+            "link": "/pages/browse?shape=Custom%20%2F%20Contour%20Cut",
+            "caption": "Custom",
+            "col_span_desktop": 4,
+            "row_span_desktop": 4,
+            "col_span_mobile": 2,
+            "row_span_mobile": 3
+          }
+        },
+        "shape_round": {
+          "type": "image",
+          "settings": {
+            "alt": "",
+            "link": "/pages/browse?shape=Round",
+            "caption": "Round",
+            "col_span_desktop": 4,
+            "row_span_desktop": 4,
+            "col_span_mobile": 2,
+            "row_span_mobile": 3
+          }
+        },
+        "shape_oval": {
+          "type": "image",
+          "settings": {
+            "alt": "",
+            "link": "/pages/browse?shape=Oval",
+            "caption": "Oval",
+            "col_span_desktop": 4,
+            "row_span_desktop": 4,
+            "col_span_mobile": 2,
+            "row_span_mobile": 3
+          }
+        },
+        "shape_rect": {
+          "type": "image",
+          "settings": {
+            "alt": "",
+            "link": "/pages/browse?shape=Rectangular",
+            "caption": "Rectangular",
+            "col_span_desktop": 6,
+            "row_span_desktop": 4,
+            "col_span_mobile": 4,
+            "row_span_mobile": 3
+          }
+        },
+        "shape_square": {
+          "type": "image",
+          "settings": {
+            "alt": "",
+            "link": "/pages/browse?shape=Square",
+            "caption": "Square",
+            "col_span_desktop": 6,
+            "row_span_desktop": 4,
+            "col_span_mobile": 4,
+            "row_span_mobile": 3
+          }
+        }
+      },
+      "block_order": [
+        "shape_custom",
+        "shape_round",
+        "shape_oval",
+        "shape_rect",
+        "shape_square"
+      ],
+      "settings": {
+        "eyebrow": "Shop by shape",
+        "heading": "Pick your shape",
+        "subheading": "Start from a shape and browse matching products.",
+        "cta_label": "Browse all",
+        "cta_link": "/pages/browse",
+        "padding": 48,
+        "gap": 16,
+        "row_height": 72,
+        "columns_desktop": 12
+      }
+    },
+    "shop_features": {
+      "type": "shop-features",
+      "settings": {
+        "eyebrow": "Shop by feature",
+        "heading": "Find the perfect material",
+        "subheading": "Browse by material, finish, or key property.",
+        "cta_label": "See all features",
+        "cta_link": "/pages/browse"
+      }
+    },
+    "contact": {
+      "type": "contact-cta",
+      "settings": {
+        "eyebrow": "Need a custom quote?",
+        "heading": "Talk to our team",
+        "subheading": "Tell us about your project and we’ll help you pick the right product.",
+        "primary_label": "Get a custom quote",
+        "primary_link": "/pages/contact",
+        "secondary_label": "Contact us",
+        "secondary_link": "/pages/contact"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "features",
+    "categories",
+    "mosaic",
+    "shop_features",
+    "contact"
+  ]
+}

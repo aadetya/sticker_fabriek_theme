@@ -1,0 +1,47 @@
+{%- doc -%}
+  Header filter mega-dropdown group.
+{%- enddoc -%}
+
+{%- liquid
+  assign s = block.settings
+  assign title = s.title | default: 'Menu' | strip
+  if title == blank
+    assign title = 'Menu'
+  endif
+-%}
+
+<details class="sf-hf-group" data-sf-hf-group {{ block.shopify_attributes }}>
+  <summary class="sf-hf-trigger" aria-haspopup="true">
+    <span class="sf-hf-trigger__label">{{- title -}}</span>
+  </summary>
+
+  <div class="sf-hf-panel" role="menu" aria-label="{{ title }}">
+    <div class="sf-hf-panel__inner">
+      <div class="sf-hf-grid">
+        {% content_for 'blocks' %}
+      </div>
+    </div>
+  </div>
+</details>
+
+{% schema %}
+{
+  "name": "Filter dropdown",
+  "tag": null,
+  "blocks": [
+    { "type": "hf-tile" }
+  ],
+  "settings": [
+    { "type": "text", "id": "title", "label": "Label", "default": "Category" }
+  ],
+  "presets": [
+    {
+      "name": "Filter dropdown",
+      "category": "Header",
+      "settings": {
+        "title": "Category"
+      }
+    }
+  ]
+}
+{% endschema %}

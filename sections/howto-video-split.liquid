@@ -1,0 +1,340 @@
+<section class="sf-surface">
+  <div
+    class="sf-howto"
+    style="
+      padding: {{ section.settings.padding_y }}px 0;
+      {% if section.settings.white_bg %}
+        background: #fff;
+      {% else %}
+        background: var(--sf-bg,#FBF4E9);
+        background: linear-gradient(135deg, color-mix(in srgb, var(--sf-accent,#6CB8A3) 34%, var(--sf-bg,#FBF4E9)), var(--sf-bg,#FBF4E9));
+      {% endif %}
+    "
+  >
+    <div class="sf-howto__inner">
+      <div class="sf-howto__grid">
+        <div class="sf-howto__content">
+          {% if section.settings.heading != blank %}
+            <h2 class="sf-howto__heading">{{ section.settings.heading }}</h2>
+          {% endif %}
+          {% if section.settings.intro != blank %}
+            <p class="sf-howto__intro">{{ section.settings.intro }}</p>
+          {% endif %}
+
+          {% if section.blocks.size > 0 %}
+            <ol class="sf-howto__steps">
+              {% for block in section.blocks %}
+                <li class="sf-howto__step" {{ block.shopify_attributes }}>{{ block.settings.text }}</li>
+              {% endfor %}
+            </ol>
+          {% endif %}
+
+          {% if section.settings.note != blank %}
+            <p class="sf-howto__note"><strong>{{ section.settings.note }}</strong></p>
+          {% endif %}
+
+          {% if section.settings.button_label != blank and section.settings.button_link != blank %}
+            <a class="sf-howto__btn" href="{{ section.settings.button_link }}">{{ section.settings.button_label }}</a>
+          {% endif %}
+        </div>
+
+        <div class="sf-howto__media">
+          {% liquid
+            assign media_link = section.settings.video_link
+            if media_link == blank
+              assign media_link = section.settings.fallback_link
+            endif
+          %}
+
+          <a
+            class="sf-howto__video"
+            {% if media_link != blank %}href="{{ media_link }}"{% else %}role="button"{% endif %}
+            {% if section.settings.open_in_new_tab and media_link != blank %}target="_blank" rel="noopener noreferrer"{% endif %}
+            aria-label="{{ section.settings.aria_label | escape }}"
+          >
+            {% if section.settings.thumbnail != blank %}
+              {{ section.settings.thumbnail | image_url: width: 1400 | image_tag: class: 'sf-howto__thumb', loading: 'lazy', decoding: 'async' }}
+            {% else %}
+              <div class="sf-howto__thumb sf-howto__thumb--placeholder" aria-hidden="true"></div>
+            {% endif %}
+            {% if media_link != blank %}
+              <span class="sf-howto__play" aria-hidden="true"></span>
+            {% endif %}
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .sf-howto__inner{
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 clamp(16px, 4vw, 48px);
+  }
+
+  .sf-howto__grid{
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(24px, 5vw, 80px);
+    align-items: center;
+  }
+
+  @media (max-width: 989px){
+    .sf-howto__grid{ grid-template-columns: 1fr; align-items: start; }
+  }
+
+  .sf-howto__heading{
+    margin: 0;
+    font-family: var(--sf-font-display);
+    font-weight: 900;
+    font-size: clamp(34px, 4.8vw, 56px);
+    letter-spacing: -0.02em;
+    color: var(--sf-ink-strong);
+    line-height: 1.05;
+  }
+
+  .sf-howto__intro{
+    margin: 14px 0 0;
+    font-family: var(--sf-font-body);
+    color: rgb(var(--sf-ink-rgb) / 0.82);
+    font-size: 1rem;
+  }
+
+  .sf-howto__steps{
+    margin: 22px 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 10px;
+    counter-reset: sfstep;
+    font-family: var(--sf-font-body);
+    color: var(--sf-ink-strong);
+  }
+
+  .sf-howto__step{
+    counter-increment: sfstep;
+    display: grid;
+    grid-template-columns: 20px 1fr;
+    gap: 12px;
+    align-items: start;
+  }
+
+  .sf-howto__step::before{
+    content: counter(sfstep) ".";
+    font-weight: 800;
+    color: var(--sf-ink-strong);
+  }
+
+  .sf-howto__note{
+    margin: 22px 0 0;
+    font-family: var(--sf-font-body);
+    color: var(--sf-ink-strong);
+  }
+
+  .sf-howto__btn{
+    margin-top: 22px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 18px;
+    border-radius: 12px;
+    background: {{ section.settings.button_bg }};
+    color: {{ section.settings.button_text }};
+    text-decoration: none;
+    font-weight: 900;
+    font-family: var(--sf-font-body);
+    border: 1px solid rgb(0 0 0 / 0.08);
+    box-shadow: 0 12px 28px rgb(0 0 0 / 0.10);
+    transform: translateY(0);
+    transition: transform 160ms var(--animation-easing, ease), box-shadow 160ms var(--animation-easing, ease), filter 160ms var(--animation-easing, ease);
+  }
+
+  .sf-howto__btn:hover{
+    transform: translateY(-2px);
+    box-shadow: 0 16px 34px rgb(0 0 0 / 0.14);
+    filter: brightness(0.98);
+  }
+
+  .sf-howto__video{
+    position: relative;
+    display: block;
+    width: min(560px, 100%);
+    margin-left: auto;
+    border-radius: 18px;
+    overflow: hidden;
+    background: #000;
+    aspect-ratio: 1 / 1;
+    border: 1px solid rgb(0 0 0 / 0.12);
+    box-shadow: 0 18px 44px rgb(0 0 0 / 0.14);
+    transform: translateY(0);
+    transition: transform 180ms var(--animation-easing, ease), box-shadow 180ms var(--animation-easing, ease);
+  }
+
+  @media (max-width: 989px){
+    .sf-howto__video{ margin-left: 0; }
+  }
+
+  .sf-howto__video:hover{
+    transform: translateY(-3px);
+    box-shadow: 0 22px 54px rgb(0 0 0 / 0.18);
+  }
+
+  .sf-howto__thumb{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .sf-howto__thumb--placeholder{
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 30% 20%, rgb(var(--sf-accent-rgb) / 0.15), transparent 60%), #000;
+  }
+
+  .sf-howto__play{
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+  }
+
+  .sf-howto__play::before{
+    content: '';
+    width: 86px;
+    height: 86px;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.12);
+    border: 2px solid rgb(255 255 255 / 0.55);
+    backdrop-filter: blur(6px);
+    box-shadow: 0 18px 44px rgb(0 0 0 / 0.28);
+  }
+
+  .sf-howto__play::after{
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 12px 0 12px 18px;
+    border-color: transparent transparent transparent rgb(255 255 255 / 0.95);
+    transform: translateX(3px);
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "How-to + video",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "white_bg",
+      "label": "White background",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Fast order, live proof, free shipping"
+    },
+    {
+      "type": "text",
+      "id": "intro",
+      "label": "Intro",
+      "default": "Ordering at StickerApp is easy:"
+    },
+    {
+      "type": "text",
+      "id": "note",
+      "label": "Bold note",
+      "default": "We review every order and ensure fast global delivery."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Make custom stickers"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "color",
+      "id": "button_bg",
+      "label": "Button background",
+      "default": "#FFD400"
+    },
+    {
+      "type": "color",
+      "id": "button_text",
+      "label": "Button text",
+      "default": "#1C1C1A"
+    },
+    {
+      "type": "image_picker",
+      "id": "thumbnail",
+      "label": "Video thumbnail"
+    },
+    {
+      "type": "url",
+      "id": "video_link",
+      "label": "Video link"
+    },
+    {
+      "type": "url",
+      "id": "fallback_link",
+      "label": "Fallback link (optional)"
+    },
+    {
+      "type": "text",
+      "id": "aria_label",
+      "label": "Video aria-label",
+      "default": "Play video"
+    },
+    {
+      "type": "checkbox",
+      "id": "open_in_new_tab",
+      "label": "Open video in new tab",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "padding_y",
+      "label": "Vertical padding (px)",
+      "min": 24,
+      "max": 140,
+      "step": 4,
+      "default": 84
+    }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Upload your design"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "How-to + video",
+      "blocks": [
+        { "type": "step", "settings": { "text": "Upload your design" } },
+        { "type": "step", "settings": { "text": "Choose material & shape" } },
+        { "type": "step", "settings": { "text": "Add to cart & checkout" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

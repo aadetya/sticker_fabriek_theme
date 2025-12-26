@@ -1,0 +1,47 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "browse-hero",
+      "settings": {
+        "eyebrow": "Large Stickers",
+        "heading": "Large Stickers",
+        "subheading": "Large format stickers for vehicles, walls, floors, and more",
+        "browse_label": "Browse all",
+        "browse_link": "/pages/browse",
+        "secondary_label": "Back to categories",
+        "secondary_link": "/",
+        "highlight_tags": "Carwrap, Wall, Vinyl, Window, Floor, Impact-Resistant, Magnetic, Whiteboard, Asphalt"
+      }
+    },
+    "subcats": {
+      "type": "catalog-subcategories",
+      "settings": {
+        "eyebrow": "Choose a subcategory",
+        "heading": "Pick a large-format type",
+        "subheading": "Select a specific product type to view available options."
+      },
+      "blocks": {
+        "carwrap": { "type": "subcategory", "settings": { "pill": "Vehicles", "title": "Carwrap", "desc": "Professional vehicle wrap vinyl and car stickers.", "link": "/pages/browse" } },
+        "wall": { "type": "subcategory", "settings": { "pill": "Walls", "title": "Wall Stickers", "desc": "Decorative wall stickers and murals.", "link": "/pages/browse" } },
+        "vinyl": { "type": "subcategory", "settings": { "pill": "Vinyl", "title": "Vinyl Stickers", "desc": "Durable vinyl stickers for various applications.", "link": "/pages/browse" } },
+        "window": { "type": "subcategory", "settings": { "pill": "Glass", "title": "Window Stickers", "desc": "Window decals and two-sided prints for glass.", "link": "/pages/browse" } },
+        "floor": { "type": "subcategory", "settings": { "pill": "Floors", "title": "Floor Stickers", "desc": "Anti-slip floor graphics and decals.", "link": "/pages/browse" } },
+        "impact": { "type": "subcategory", "settings": { "pill": "Heavy duty", "title": "Impact-Resistant", "desc": "Heavy-duty stickers for demanding applications.", "link": "/pages/browse" } },
+        "magnetic": { "type": "subcategory", "settings": { "pill": "Removable", "title": "Magnetic", "desc": "Removable magnetic signs and stickers.", "link": "/pages/browse" } },
+        "whiteboard": { "type": "subcategory", "settings": { "pill": "Writable", "title": "Whiteboard", "desc": "Writable whiteboard surface stickers.", "link": "/pages/browse" } },
+        "asphalt": { "type": "subcategory", "settings": { "pill": "Ground", "title": "Asphalt", "desc": "Outdoor ground marking stickers.", "link": "/pages/browse" } }
+      },
+      "block_order": ["carwrap","wall","vinyl","window","floor","impact","magnetic","whiteboard","asphalt"]
+    }
+  },
+  "order": ["hero","subcats"]
+}

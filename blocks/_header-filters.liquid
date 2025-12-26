@@ -1,0 +1,598 @@
+{%- doc -%}
+  Header "Shop by" filter dropdowns.
+
+  Links into the existing Browse page by setting URL parameters that
+  `assets/figma-catalog.js` reads on load.
+{%- enddoc -%}
+
+{%- liquid
+  assign s = block.settings
+
+  assign enabled = s.enabled
+  assign browse_url = s.browse_url | default: '/pages/browse' | strip
+  if browse_url == blank
+    assign browse_url = '/pages/browse'
+  endif
+
+  assign show_on_mobile = s.show_on_mobile
+
+  assign prefix_label = s.prefix_label | default: 'Shop by' | strip
+  if prefix_label == blank
+    assign prefix_label = 'Shop by'
+  endif
+
+  assign category_label = s.category_label | default: 'Category' | replace: 'Shop by', '' | replace: 'shop by', '' | strip
+  if category_label == blank
+    assign category_label = 'Category'
+  endif
+  assign categories_links = s.categories_links | default: '' | strip
+
+  assign shape_label = s.shape_label | default: 'Shape' | replace: 'Shop by', '' | replace: 'shop by', '' | strip
+  if shape_label == blank
+    assign shape_label = 'Shape'
+  endif
+  assign shapes = s.shapes | default: '' | strip
+
+  assign material_label = s.material_label | default: 'Material' | replace: 'Shop by', '' | replace: 'shop by', '' | strip
+  if material_label == blank
+    assign material_label = 'Material'
+  endif
+  assign materials = s.materials | default: '' | strip
+
+  assign application_label = s.application_label | default: 'Application' | replace: 'Shop by', '' | replace: 'shop by', '' | strip
+  if application_label == blank
+    assign application_label = 'Application'
+  endif
+  assign applications = s.applications | default: '' | strip
+
+  assign industry_label = s.industry_label | default: 'Industry' | replace: 'Shop by', '' | replace: 'shop by', '' | strip
+  if industry_label == blank
+    assign industry_label = 'Industry'
+  endif
+  assign industries = s.industries | default: '' | strip
+
+  assign properties_label = s.properties_label | default: 'Properties' | replace: 'Shop by', '' | replace: 'shop by', '' | strip
+  if properties_label == blank
+    assign properties_label = 'Properties'
+  endif
+  assign properties = s.properties | default: '' | strip
+
+  capture group_blocks
+    content_for 'blocks'
+  endcapture
+  assign group_blocks = group_blocks | strip
+
+-%}
+
+{%- if enabled -%}
+  <nav
+    class="sf-header-filters{% unless show_on_mobile %} sf-header-filters--desktop{% endunless %}"
+    aria-label="Shop by filters"
+    data-sf-hf-root
+    {{ block.shopify_attributes }}
+  >
+    <div class="sf-header-filters__bar">
+      <div class="sf-header-filters__prefix">{{ prefix_label }}:</div>
+      <div class="sf-header-filters__groups" role="menubar">
+        {%- if group_blocks != blank -%}
+          {{ group_blocks }}
+        {%- else -%}
+          {%- if categories_links != blank -%}
+            <details class="sf-hf-group" role="presentation" data-sf-hf-group>
+              <summary class="sf-hf-trigger" aria-haspopup="true">
+                <span class="sf-hf-trigger__label">{{- category_label -}}</span>
+              </summary>
+              <div class="sf-hf-panel" role="menu" aria-label="{{ category_label }}">
+                <div class="sf-hf-panel__inner">
+                  <div class="sf-hf-grid">
+                    {%- assign lines = categories_links | newline_to_br | split: '<br />' -%}
+                    {%- for line in lines -%}
+                      {%- assign trimmed = line | strip -%}
+                      {%- if trimmed == blank -%}{%- continue -%}{%- endif -%}
+                      {%- assign parts = trimmed | split: '|' -%}
+                      {%- assign label = parts[0] | strip -%}
+                      {%- assign link = parts[1] | default: '' | strip -%}
+                      {%- if label == blank -%}{%- continue -%}{%- endif -%}
+                      {%- if link == blank -%}
+                        {%- assign sep = '?' -%}
+                        {%- if browse_url contains '?' -%}{%- assign sep = '&' -%}{%- endif -%}
+                        {%- assign link = browse_url | append: sep | append: 'category=' | append: label | url_encode -%}
+                      {%- endif -%}
+                      <a class="sf-hf-tile" role="menuitem" href="{{ link | strip_newlines }}">
+                        <span class="sf-hf-tile__media">
+                          <span class="sf-hf-tile__placeholder" aria-hidden="true"></span>
+                        </span>
+                        <span class="sf-hf-tile__label">{{- label -}}</span>
+                      </a>
+                    {%- endfor -%}
+                  </div>
+                </div>
+              </div>
+            </details>
+          {%- endif -%}
+
+          {%- if shapes != blank -%}
+            <details class="sf-hf-group" role="presentation" data-sf-hf-group>
+              <summary class="sf-hf-trigger" aria-haspopup="true">
+                <span class="sf-hf-trigger__label">{{- shape_label -}}</span>
+              </summary>
+              <div class="sf-hf-panel" role="menu" aria-label="{{ shape_label }}">
+                <div class="sf-hf-panel__inner">
+                  <div class="sf-hf-grid">
+                    {%- assign lines = shapes | newline_to_br | split: '<br />' -%}
+                    {%- for line in lines -%}
+                      {%- assign trimmed = line | strip -%}
+                      {%- if trimmed == blank -%}{%- continue -%}{%- endif -%}
+                      {%- assign parts = trimmed | split: '|' -%}
+                      {%- assign label = parts[0] | strip -%}
+                      {%- assign value = parts[1] | default: label | strip -%}
+                      {%- if label == blank -%}{%- continue -%}{%- endif -%}
+                      {%- assign sep = '?' -%}
+                      {%- if browse_url contains '?' -%}{%- assign sep = '&' -%}{%- endif -%}
+                      <a class="sf-hf-tile" role="menuitem" href="{{ browse_url }}{{ sep }}shape={{ value | url_encode }}">
+                        <span class="sf-hf-tile__media">
+                          <span class="sf-hf-tile__placeholder" aria-hidden="true"></span>
+                        </span>
+                        <span class="sf-hf-tile__label">{{- label -}}</span>
+                      </a>
+                    {%- endfor -%}
+                  </div>
+                </div>
+              </div>
+            </details>
+          {%- endif -%}
+
+          {%- if materials != blank -%}
+            <details class="sf-hf-group" role="presentation" data-sf-hf-group>
+              <summary class="sf-hf-trigger" aria-haspopup="true">
+                <span class="sf-hf-trigger__label">{{- material_label -}}</span>
+              </summary>
+              <div class="sf-hf-panel" role="menu" aria-label="{{ material_label }}">
+                <div class="sf-hf-panel__inner">
+                  <div class="sf-hf-grid">
+                    {%- assign lines = materials | newline_to_br | split: '<br />' -%}
+                    {%- for line in lines -%}
+                      {%- assign trimmed = line | strip -%}
+                      {%- if trimmed == blank -%}{%- continue -%}{%- endif -%}
+                      {%- assign parts = trimmed | split: '|' -%}
+                      {%- assign label = parts[0] | strip -%}
+                      {%- assign value = parts[1] | default: label | strip -%}
+                      {%- if label == blank -%}{%- continue -%}{%- endif -%}
+                      {%- assign sep = '?' -%}
+                      {%- if browse_url contains '?' -%}{%- assign sep = '&' -%}{%- endif -%}
+                      <a class="sf-hf-tile" role="menuitem" href="{{ browse_url }}{{ sep }}material={{ value | url_encode }}">
+                        <span class="sf-hf-tile__media">
+                          <span class="sf-hf-tile__placeholder" aria-hidden="true"></span>
+                        </span>
+                        <span class="sf-hf-tile__label">{{- label -}}</span>
+                      </a>
+                    {%- endfor -%}
+                  </div>
+                </div>
+              </div>
+            </details>
+          {%- endif -%}
+
+          {%- if applications != blank -%}
+            <details class="sf-hf-group" role="presentation" data-sf-hf-group>
+              <summary class="sf-hf-trigger" aria-haspopup="true">
+                <span class="sf-hf-trigger__label">{{- application_label -}}</span>
+              </summary>
+              <div class="sf-hf-panel" role="menu" aria-label="{{ application_label }}">
+                <div class="sf-hf-panel__inner">
+                  <div class="sf-hf-grid">
+                    {%- assign lines = applications | newline_to_br | split: '<br />' -%}
+                    {%- for line in lines -%}
+                      {%- assign trimmed = line | strip -%}
+                      {%- if trimmed == blank -%}{%- continue -%}{%- endif -%}
+                      {%- assign parts = trimmed | split: '|' -%}
+                      {%- assign label = parts[0] | strip -%}
+                      {%- assign value = parts[1] | default: label | strip -%}
+                      {%- if label == blank -%}{%- continue -%}{%- endif -%}
+                      {%- assign sep = '?' -%}
+                      {%- if browse_url contains '?' -%}{%- assign sep = '&' -%}{%- endif -%}
+                      <a class="sf-hf-tile" role="menuitem" href="{{ browse_url }}{{ sep }}application={{ value | url_encode }}">
+                        <span class="sf-hf-tile__media">
+                          <span class="sf-hf-tile__placeholder" aria-hidden="true"></span>
+                        </span>
+                        <span class="sf-hf-tile__label">{{- label -}}</span>
+                      </a>
+                    {%- endfor -%}
+                  </div>
+                </div>
+              </div>
+            </details>
+          {%- endif -%}
+
+          {%- if industries != blank -%}
+            <details class="sf-hf-group" role="presentation" data-sf-hf-group>
+              <summary class="sf-hf-trigger" aria-haspopup="true">
+                <span class="sf-hf-trigger__label">{{- industry_label -}}</span>
+              </summary>
+              <div class="sf-hf-panel" role="menu" aria-label="{{ industry_label }}">
+                <div class="sf-hf-panel__inner">
+                  <div class="sf-hf-grid">
+                    {%- assign lines = industries | newline_to_br | split: '<br />' -%}
+                    {%- for line in lines -%}
+                      {%- assign trimmed = line | strip -%}
+                      {%- if trimmed == blank -%}{%- continue -%}{%- endif -%}
+                      {%- assign parts = trimmed | split: '|' -%}
+                      {%- assign label = parts[0] | strip -%}
+                      {%- assign value = parts[1] | default: label | strip -%}
+                      {%- if label == blank -%}{%- continue -%}{%- endif -%}
+                      {%- assign sep = '?' -%}
+                      {%- if browse_url contains '?' -%}{%- assign sep = '&' -%}{%- endif -%}
+                      <a class="sf-hf-tile" role="menuitem" href="{{ browse_url }}{{ sep }}industry={{ value | url_encode }}">
+                        <span class="sf-hf-tile__media">
+                          <span class="sf-hf-tile__placeholder" aria-hidden="true"></span>
+                        </span>
+                        <span class="sf-hf-tile__label">{{- label -}}</span>
+                      </a>
+                    {%- endfor -%}
+                  </div>
+                </div>
+              </div>
+            </details>
+          {%- endif -%}
+
+          {%- if properties != blank -%}
+            <details class="sf-hf-group" role="presentation" data-sf-hf-group>
+              <summary class="sf-hf-trigger" aria-haspopup="true">
+                <span class="sf-hf-trigger__label">{{- properties_label -}}</span>
+              </summary>
+              <div class="sf-hf-panel" role="menu" aria-label="{{ properties_label }}">
+                <div class="sf-hf-panel__inner">
+                  <div class="sf-hf-grid">
+                    {%- assign lines = properties | newline_to_br | split: '<br />' -%}
+                    {%- for line in lines -%}
+                      {%- assign trimmed = line | strip -%}
+                      {%- if trimmed == blank -%}{%- continue -%}{%- endif -%}
+                      {%- assign parts = trimmed | split: '|' -%}
+                      {%- assign label = parts[0] | strip -%}
+                      {%- assign value = parts[1] | default: label | strip -%}
+                      {%- if label == blank -%}{%- continue -%}{%- endif -%}
+                      {%- assign sep = '?' -%}
+                      {%- if browse_url contains '?' -%}{%- assign sep = '&' -%}{%- endif -%}
+                      <a class="sf-hf-tile" role="menuitem" href="{{ browse_url }}{{ sep }}properties={{ value | url_encode }}">
+                        <span class="sf-hf-tile__media">
+                          <span class="sf-hf-tile__placeholder" aria-hidden="true"></span>
+                        </span>
+                        <span class="sf-hf-tile__label">{{- label -}}</span>
+                      </a>
+                    {%- endfor -%}
+                  </div>
+                </div>
+              </div>
+            </details>
+          {%- endif -%}
+        {%- endif -%}
+      </div>
+    </div>
+  </nav>
+{%- endif -%}
+
+{% stylesheet %}
+  .sf-header-filters {
+    position: relative;
+    width: 100%;
+    overflow: visible;
+  }
+
+  @media (max-width: 749px) {
+    .sf-header-filters--desktop {
+      display: none;
+    }
+  }
+
+  .sf-header-filters__prefix {
+    font-weight: 700;
+    font-family: var(--sf-font-body);
+    color: var(--sf-ink-strong);
+    opacity: 0.8;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .sf-header-filters__prefix::after {
+    content: '';
+    width: 1px;
+    height: 18px;
+    background: rgb(var(--sf-ink-rgb) / 0.14);
+    display: inline-block;
+  }
+
+  .sf-header-filters__bar {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    width: 100%;
+  }
+
+  .sf-header-filters {
+    /* Premium hover color, tuned to complement the warm header background */
+    --sf-hf-highlight: color-mix(in srgb, var(--sf-accent, #6CB8A3) 65%, var(--sf-cta, #2E244F) 35%);
+    --sf-hf-highlight-soft: color-mix(in srgb, var(--sf-hf-highlight) 12%, transparent);
+    --sf-hf-highlight-border: color-mix(in srgb, var(--sf-hf-highlight) 45%, transparent);
+  }
+
+  .sf-header-filters__groups {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    flex-wrap: nowrap;
+    width: 100%;
+  }
+
+  @media (max-width: 989px) {
+    .sf-header-filters__groups {
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+  }
+
+  .sf-hf-group {
+    position: static;
+  }
+
+  .sf-hf-trigger {
+    list-style: none;
+    appearance: none;
+    border: 1px solid transparent;
+    background: transparent;
+    padding: 10px 12px;
+    cursor: pointer;
+    user-select: none;
+    font: inherit;
+    font-weight: 500;
+    font-family: var(--sf-font-body);
+    color: var(--sf-ink-strong);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+    line-height: 1;
+    border-radius: 999px;
+    transform: translateY(0);
+    transition:
+      transform 160ms var(--animation-easing, ease),
+      box-shadow 160ms var(--animation-easing, ease),
+      background-color 160ms var(--animation-easing, ease),
+      border-color 160ms var(--animation-easing, ease),
+      color 160ms var(--animation-easing, ease),
+      font-weight 160ms var(--animation-easing, ease);
+  }
+
+  .sf-hf-trigger::-webkit-details-marker {
+    display: none;
+  }
+
+  .sf-hf-trigger::marker {
+    content: '';
+  }
+
+  .sf-hf-trigger::after {
+    content: '';
+    width: 0.55em;
+    height: 0.55em;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(45deg) translateY(-1px);
+    opacity: 0.55;
+    transition: transform 180ms var(--animation-easing, ease), opacity 180ms var(--animation-easing, ease);
+  }
+
+  .sf-hf-group:hover .sf-hf-trigger,
+  .sf-hf-group[open] .sf-hf-trigger {
+    color: var(--sf-hf-highlight);
+    font-weight: 700;
+    background: var(--sf-hf-highlight-soft);
+    border-color: var(--sf-hf-highlight-border);
+    box-shadow: 0 10px 28px rgb(0 0 0 / 0.10);
+    transform: translateY(-1px);
+  }
+
+  .sf-hf-group:hover .sf-hf-trigger::after {
+    opacity: 0.85;
+  }
+
+  .sf-hf-group[open] .sf-hf-trigger::after {
+    opacity: 0.85;
+    transform: rotate(-135deg) translateY(-1px);
+  }
+
+  .sf-hf-trigger:focus-visible {
+    outline: 2px solid var(--sf-hf-highlight-border);
+    outline-offset: 4px;
+    border-radius: 10px;
+  }
+
+  .sf-hf-panel {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: var(--layer-overlay, 30);
+    padding-top: 14px;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(6px);
+    transition:
+      opacity 160ms var(--animation-easing, ease),
+      transform 160ms var(--animation-easing, ease);
+  }
+
+  .sf-hf-group[open] .sf-hf-panel,
+  .sf-header-filters:not([data-sf-hf-js]) .sf-hf-group:hover .sf-hf-panel {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+
+  .sf-hf-panel__inner {
+    max-height: min(70vh, 560px);
+    overflow: auto;
+    padding: 18px;
+    border-radius: 18px;
+    background: rgb(var(--sf-bg-rgb) / 1);
+    border: 1px solid rgb(var(--sf-ink-rgb) / 0.12);
+    box-shadow: 0 18px 44px rgb(0 0 0 / 0.12);
+  }
+
+  .sf-hf-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  @media (max-width: 1199px) {
+    .sf-hf-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 749px) {
+    .sf-hf-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .sf-hf-tile {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 10px;
+    border-radius: 14px;
+    text-decoration: none;
+    color: var(--sf-ink-strong);
+    background: rgb(var(--sf-bg-rgb) / 1);
+    border: 1px solid rgb(var(--sf-ink-rgb) / 0.12);
+    transition:
+      transform 160ms var(--animation-easing, ease),
+      box-shadow 160ms var(--animation-easing, ease),
+      border-color 160ms var(--animation-easing, ease),
+      background-color 160ms var(--animation-easing, ease);
+    will-change: transform;
+  }
+
+  .sf-hf-tile:hover,
+  .sf-hf-tile:focus,
+  .sf-hf-tile:focus-visible,
+  .sf-hf-tile:active {
+    border-color: var(--sf-hf-highlight-border);
+    box-shadow: 0 16px 36px rgb(0 0 0 / 0.14);
+    transform: translateY(-2px);
+    background: color-mix(in srgb, var(--sf-hf-highlight) 4%, rgb(var(--sf-bg-rgb) / 1));
+    outline: none;
+  }
+
+  .sf-hf-tile__media {
+    display: block;
+    border-radius: 14px;
+    overflow: hidden;
+    background: rgb(var(--sf-accent-rgb) / 0.16);
+    aspect-ratio: 4 / 3;
+  }
+
+  .sf-hf-tile__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .sf-hf-tile__placeholder {
+    width: 100%;
+    height: 100%;
+    display: block;
+    background: linear-gradient(135deg, rgb(var(--sf-accent-rgb) / 0.25), rgb(var(--sf-accent-rgb) / 0.08));
+  }
+
+  .sf-hf-tile__label {
+    font-weight: 700;
+    line-height: 1.2;
+    font-family: var(--sf-font-body);
+  }
+
+  .sf-hf-tile__sub {
+    font-size: 0.92em;
+    line-height: 1.2;
+    color: rgb(var(--sf-ink-rgb) / 0.72);
+    font-family: var(--sf-font-body);
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Header filter dropdowns",
+  "tag": null,
+  "blocks": [
+    { "type": "hf-dropdown" }
+  ],
+  "settings": [
+    { "type": "checkbox", "id": "enabled", "label": "Enable", "default": true },
+    { "type": "checkbox", "id": "show_on_mobile", "label": "Show on mobile", "default": false },
+    { "type": "text", "id": "browse_url", "label": "Browse page URL", "default": "/pages/browse" },
+    { "type": "text", "id": "prefix_label", "label": "Prefix label", "default": "Shop by" },
+    {
+      "type": "paragraph",
+      "content": "To add images in the dropdown, add \"Filter dropdown\" blocks and then add \"Filter tile\" blocks inside each dropdown. If you don't add any blocks, the fallback lists below are used (no images)."
+    },
+
+    { "type": "header", "content": "Category" },
+    { "type": "text", "id": "category_label", "label": "Heading", "default": "Category" },
+    {
+      "type": "textarea",
+      "id": "categories_links",
+      "label": "Options (one per line: Label|URL)",
+      "default": "Large Stickers|/pages/large-stickers\nSmall Stickers|/pages/small-stickers\nStickers on Roll|/pages/stickers-on-roll\nSticker Sheets|/pages/sticker-sheets"
+    },
+
+    { "type": "header", "content": "Shape" },
+    { "type": "text", "id": "shape_label", "label": "Heading", "default": "Shape" },
+    {
+      "type": "textarea",
+      "id": "shapes",
+      "label": "Options (one per line: Label or Label|Value)",
+      "default": "Round\nSquare\nOval\nRectangular\nCustom / Contour Cut"
+    },
+
+    { "type": "header", "content": "Material / Feature" },
+    { "type": "text", "id": "material_label", "label": "Heading", "default": "Material" },
+    {
+      "type": "textarea",
+      "id": "materials",
+      "label": "Options (one per line: Label or Label|Value)",
+      "default": "Vinyl\nPaper\nEco-Friendly\nNeon\nReflective/Luminescent\nRemovable\n3D\nSticky Lettering\nDouble-Sided\nLarge Adhesive Film"
+    },
+
+    { "type": "header", "content": "Application / Use Case" },
+    { "type": "text", "id": "application_label", "label": "Heading", "default": "Application" },
+    {
+      "type": "textarea",
+      "id": "applications",
+      "label": "Options (one per line: Label or Label|Value)",
+      "default": "Indoor\nOutdoor\nCar/Vehicle\nWalls/Interior\nWindows/Glass\nFloors/Asphalt\nIndustrial\nPromotional/Marketing"
+    },
+
+    { "type": "header", "content": "Industry" },
+    { "type": "text", "id": "industry_label", "label": "Heading", "default": "Industry" },
+    {
+      "type": "textarea",
+      "id": "industries",
+      "label": "Options (one per line: Label or Label|Value)",
+      "default": "Retail & Shops\nFood & Beverage\nAutomotive/Motorcycles\nOffice/Corporate\nEvent & Promotion"
+    },
+
+    { "type": "header", "content": "Properties" },
+    { "type": "text", "id": "properties_label", "label": "Heading", "default": "Properties" },
+    {
+      "type": "textarea",
+      "id": "properties",
+      "label": "Options (one per line: Label or Label|Value)",
+      "default": "Impact-Resistant\nMagnetic\nWhiteboard\nReusable/Removable\nWaterproof/Weatherproof\nEco-Friendly/Vegan"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,224 @@
+<section class="sf-surface">
+  <div
+    class="sf-faq-split"
+    style="
+      padding: {{ section.settings.padding_y }}px 0;
+      {% if section.settings.white_bg %}
+        background: #fff;
+      {% else %}
+        background: var(--sf-bg,#FBF4E9);
+      {% endif %}
+    "
+  >
+    <div class="sf-faq-split__inner">
+      <div class="sf-faq-split__grid">
+        <div class="sf-faq-split__left">
+          {% if section.settings.heading != blank %}
+            <h2 class="sf-faq-split__heading">{{ section.settings.heading }}</h2>
+          {% endif %}
+          {% if section.settings.support_text != blank %}
+            <p class="sf-faq-split__support">
+              {{ section.settings.support_text }}
+              {% if section.settings.support_link_label != blank and section.settings.support_link != blank %}
+                <a class="sf-faq-split__link" href="{{ section.settings.support_link }}">{{ section.settings.support_link_label }}</a>
+              {% endif %}
+            </p>
+          {% endif %}
+        </div>
+
+        <div class="sf-faq-split__right">
+          <div class="sf-faq-split__items">
+            {% for block in section.blocks %}
+              {% assign open_default = block.settings.open_by_default %}
+              <details class="sf-faq-item" {% if open_default %}open{% endif %} {{ block.shopify_attributes }}>
+                <summary class="sf-faq-item__summary">
+                  <span class="sf-faq-item__q">{{ block.settings.question }}</span>
+                </summary>
+                <div class="sf-faq-item__a rte">
+                  {{ block.settings.answer }}
+                </div>
+              </details>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .sf-faq-split__inner{
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 clamp(16px, 4vw, 48px);
+  }
+
+  .sf-faq-split__grid{
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr);
+    gap: clamp(24px, 5vw, 80px);
+    align-items: start;
+  }
+
+  @media (max-width: 989px){
+    .sf-faq-split__grid{ grid-template-columns: 1fr; gap: 28px; }
+  }
+
+  .sf-faq-split__heading{
+    margin: 0;
+    font-family: var(--sf-font-display);
+    font-weight: 900;
+    font-size: clamp(34px, 4.8vw, 56px);
+    letter-spacing: -0.02em;
+    color: var(--sf-ink-strong);
+  }
+
+  .sf-faq-split__support{
+    margin: 14px 0 0;
+    font-family: var(--sf-font-body);
+    font-size: 1rem;
+    color: rgb(var(--sf-ink-rgb) / 0.80);
+  }
+
+  .sf-faq-split__link{
+    color: var(--sf-cta);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    font-weight: 700;
+  }
+
+  .sf-faq-item{
+    border-top: 1px solid rgb(var(--sf-ink-rgb) / 0.14);
+    padding: 0;
+  }
+
+  .sf-faq-item:last-child{
+    border-bottom: 1px solid rgb(var(--sf-ink-rgb) / 0.14);
+  }
+
+  .sf-faq-item__summary{
+    list-style: none;
+    cursor: pointer;
+    user-select: none;
+    padding: 22px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    font-family: var(--sf-font-body);
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--sf-ink-strong);
+  }
+
+  .sf-faq-item__summary::-webkit-details-marker{ display: none; }
+  .sf-faq-item__summary::marker{ content: ''; }
+
+  .sf-faq-item__summary::after{
+    content: '';
+    flex: 0 0 auto;
+    width: 10px;
+    height: 10px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(45deg);
+    opacity: 0.65;
+    transition: transform 180ms var(--animation-easing, ease), opacity 180ms var(--animation-easing, ease);
+  }
+
+  .sf-faq-item[open] .sf-faq-item__summary::after{
+    transform: rotate(-135deg);
+    opacity: 0.85;
+  }
+
+  .sf-faq-item__a{
+    padding: 0 0 20px;
+    color: rgb(var(--sf-ink-rgb) / 0.85);
+    font-family: var(--sf-font-body);
+    line-height: 1.6;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "FAQ split",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "white_bg",
+      "label": "White background",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "StickerApp FAQ"
+    },
+    {
+      "type": "text",
+      "id": "support_text",
+      "label": "Support line",
+      "default": "Explore more questions and answers in our"
+    },
+    {
+      "type": "text",
+      "id": "support_link_label",
+      "label": "Support link label",
+      "default": "support"
+    },
+    {
+      "type": "url",
+      "id": "support_link",
+      "label": "Support link"
+    },
+    {
+      "type": "range",
+      "id": "padding_y",
+      "label": "Vertical padding (px)",
+      "min": 24,
+      "max": 140,
+      "step": 4,
+      "default": 84
+    }
+  ],
+  "blocks": [
+    {
+      "type": "faq",
+      "name": "FAQ item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question",
+          "default": "How long does it take from order to delivery?"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Answer",
+          "default": "<p>Delivery times depend on the product and options selected. You’ll see an estimated delivery date at checkout.</p>"
+        },
+        {
+          "type": "checkbox",
+          "id": "open_by_default",
+          "label": "Open by default",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "FAQ split",
+      "blocks": [
+        { "type": "faq", "settings": { "question": "How long does it take from order to delivery?" } },
+        { "type": "faq", "settings": { "question": "Can I rush my order for faster delivery?" } },
+        { "type": "faq", "settings": { "question": "What are the payment options?" } },
+        { "type": "faq", "settings": { "question": "Can I track my order?" } },
+        { "type": "faq", "settings": { "question": "What is your most popular material?" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

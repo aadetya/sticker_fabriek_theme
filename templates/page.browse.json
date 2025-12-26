@@ -1,0 +1,153 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "catalog": {
+      "type": "figma-catalog",
+      "settings": {
+        "collection": "",
+        "products_source": "collection",
+        "product_limit": 250,
+        "default_category": "",
+        "heading": "Browse all products",
+        "subheading": "Filter by category, shape, material, application, industry, or properties.",
+        "filters_title": "Filters",
+        "show_count": true
+      },
+      "blocks": {
+        "f-product-type": {
+          "type": "filter_group",
+          "settings": {
+            "label": "Product Type",
+            "id": "product-type",
+            "source": "product_type",
+            "options": ""
+          }
+        },
+        "f-shape": {
+          "type": "filter_group",
+          "settings": {
+            "label": "Shape",
+            "id": "shape",
+            "source": "shapes",
+            "options": ""
+          }
+        },
+        "f-material": {
+          "type": "filter_group",
+          "settings": {
+            "label": "Material / Feature",
+            "id": "material",
+            "source": "materials",
+            "options": ""
+          }
+        },
+        "f-application": {
+          "type": "filter_group",
+          "settings": {
+            "label": "Application / Use Case",
+            "id": "application",
+            "source": "applications",
+            "options": ""
+          }
+        },
+        "f-industry": {
+          "type": "filter_group",
+          "settings": {
+            "label": "Industry",
+            "id": "industry",
+            "source": "industries",
+            "options": ""
+          }
+        },
+        "f-properties": {
+          "type": "filter_group",
+          "settings": {
+            "label": "Properties",
+            "id": "properties",
+            "source": "properties",
+            "options": ""
+          }
+        },
+        "s-featured": {
+          "type": "sort_option",
+          "settings": {
+            "label": "Featured",
+            "key": "featured",
+            "mode": "featured",
+            "rank_metafield": "custom.featured_rank"
+          }
+        },
+        "s-popular": {
+          "type": "sort_option",
+          "settings": {
+            "label": "Popular",
+            "key": "popular",
+            "mode": "rank_asc",
+            "rank_metafield": "custom.popular_rank"
+          }
+        },
+        "s-newest": {
+          "type": "sort_option",
+          "settings": {
+            "label": "Newest",
+            "key": "newest",
+            "mode": "created_desc",
+            "rank_metafield": ""
+          }
+        },
+        "s-price-asc": {
+          "type": "sort_option",
+          "settings": {
+            "label": "Price: Low to high",
+            "key": "price-asc",
+            "mode": "price_asc",
+            "rank_metafield": ""
+          }
+        },
+        "s-price-desc": {
+          "type": "sort_option",
+          "settings": {
+            "label": "Price: High to low",
+            "key": "price-desc",
+            "mode": "price_desc",
+            "rank_metafield": ""
+          }
+        },
+        "s-title-asc": {
+          "type": "sort_option",
+          "settings": {
+            "label": "Name: A–Z",
+            "key": "title-asc",
+            "mode": "title_asc",
+            "rank_metafield": ""
+          }
+        }
+      },
+      "block_order": [
+        "f-product-type",
+        "f-shape",
+        "f-material",
+        "f-application",
+        "f-industry",
+        "f-properties",
+        "s-featured",
+        "s-popular",
+        "s-newest",
+        "s-price-asc",
+        "s-price-desc",
+        "s-title-asc"
+      ]
+    }
+  },
+  "order": [
+    "catalog"
+  ]
+}

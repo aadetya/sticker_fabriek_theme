@@ -1,0 +1,182 @@
+{
+  "landingUrl": "/pages/vegan-stickers",
+  "parentToken": "XZ5",
+  "delimiter": "...",
+  "defaultSize": "PAVR640",
+  "sizes": {
+    "PAVR340": {
+      "label": "Round, 4.5 cm",
+      "dimensions": "4.5 × 4.5 cm",
+      "deepLinkBase": "https://www.onlineprinters.nl/p/veganistische-stickers-rond-45mm",
+      "defaultQty": 100
+    },
+    "PAVO040": {
+      "label": "Round, 6.5 cm",
+      "dimensions": "6.5 × 6.5 cm",
+      "deepLinkBase": "https://www.onlineprinters.nl/p/veganistische-stickers-rond-%f8-6-5-cm",
+      "defaultQty": 100
+    },
+    "PAVO140": {
+      "label": "Round, 8.5 cm",
+      "dimensions": "8.5 × 8.5 cm",
+      "deepLinkBase": "https://www.onlineprinters.nl/p/veganistische-stickers-rond-%f8-8-5-cm",
+      "defaultQty": 100
+    },
+    "PAVR640": {
+      "label": "Round, 9.5 cm",
+      "dimensions": "9.5 × 9.5 cm",
+      "deepLinkBase": "https://www.onlineprinters.nl/p/veganistische-stickers-rond-%f8-9-5-cm",
+      "defaultQty": 100
+    },
+    "PAVO340": {
+      "label": "Round, 10 cm",
+      "dimensions": "10.0 × 10.0 cm",
+      "deepLinkBase": "https://www.onlineprinters.nl/p/veganistische-stickers-rond-%f8-10-cm",
+      "defaultQty": 100
+    },
+    "PAVO940": {
+      "label": "Round, 12 cm",
+      "dimensions": "12.0 × 12.0 cm",
+      "deepLinkBase": "https://www.onlineprinters.nl/p/veganistische-stickers-rond-%f8-12-cm",
+      "defaultQty": 100
+    },
+    "PAVR440": {
+      "label": "Round, 21 cm",
+      "dimensions": "21.0 × 21.0 cm",
+      "deepLinkBase": "https://www.onlineprinters.nl/p/veganistische-stickers-rond-%f8-21-cm",
+      "defaultQty": 100
+    },
+    "PAVO740": {
+      "label": "Oval, 4.8×7.0 cm",
+      "dimensions": "4.8 × 7.0 cm",
+      "deepLinkBase": "https://www.onlineprinters.nl/p/veganistische-stickers-ovaal-4-8-x-7-0-cm",
+      "defaultQty": 100
+    },
+    "PAVO840": {
+      "label": "Oval, 6.8×9.8 cm",
+      "dimensions": "6.8 × 9.8 cm",
+      "deepLinkBase": "https://www.onlineprinters.nl/p/veganistische-stickers-ovaal-6-8-x-9-8-cm",
+      "defaultQty": 100
+    },
+    "PAVO640": {
+      "label": "Oval, 9.5×14.5 cm",
+      "dimensions": "9.5 × 14.5 cm",
+      "deepLinkBase": "https://www.onlineprinters.nl/p/veganistische-stickers-ovaal-9-5-x-14-5-cm",
+      "defaultQty": 100
+    },
+    "PAVA840": {
+      "label": "A8",
+      "dimensions": "5.2 × 7.4 cm",
+      "deepLinkBase": "https://www.onlineprinters.nl/p/veganistische-stickers-a8",
+      "defaultQty": 100
+    },
+    "PAVA740": {
+      "label": "A7",
+      "dimensions": "7.4 × 10.5 cm",
+      "deepLinkBase": "https://www.onlineprinters.nl/p/veganistische-stickers-a7",
+      "defaultQty": 100
+    },
+    "PAVA640": {
+      "label": "A6",
+      "dimensions": "10.5 × 14.8 cm",
+      "deepLinkBase": "https://www.onlineprinters.nl/p/veganistische-stickers-a6",
+      "defaultQty": 100
+    },
+    "PAVA540": {
+      "label": "A5",
+      "dimensions": "14.8 × 21.0 cm",
+      "deepLinkBase": "https://www.onlineprinters.nl/p/veganistische-stickers-a5",
+      "defaultQty": 100
+    },
+    "PAVA440": {
+      "label": "A4",
+      "dimensions": "21.0 × 29.7 cm",
+      "deepLinkBase": "https://www.onlineprinters.nl/p/veganistische-stickers-a4",
+      "defaultQty": 100
+    },
+    "PAVA340": {
+      "label": "A3",
+      "dimensions": "29.7 × 42.0 cm",
+      "deepLinkBase": "https://www.onlineprinters.nl/p/veganistische-stickers-a3",
+      "defaultQty": 100
+    },
+    "PAVA240": {
+      "label": "A2",
+      "dimensions": "42.0 × 59.4 cm",
+      "deepLinkBase": "https://www.onlineprinters.nl/p/veganistische-stickers-a2",
+      "defaultQty": 100
+    },
+    "PAVDL40": {
+      "label": "DL",
+      "dimensions": "10.5 × 21.0 cm",
+      "deepLinkBase": "https://www.onlineprinters.nl/p/veganistische-stickers-dl",
+      "defaultQty": 100
+    },
+    "PAVFF40": {
+      "label": "Free format selection",
+      "dimensions": "Custom",
+      "deepLinkBase": "https://www.onlineprinters.nl/p/veganistische-stickers-vrije-invoer-formaat",
+      "defaultQty": 100
+    },
+    "PAVQ640": {
+      "label": "square 10.5 cm",
+      "dimensions": "10.5 × 10.5 cm",
+      "deepLinkBase": "https://www.onlineprinters.nl/p/veganistische-stickers-a6-vierkant",
+      "defaultQty": 100
+    },
+    "PAVQ540": {
+      "label": "square 14.8 cm",
+      "dimensions": "14.8 × 14.8 cm",
+      "deepLinkBase": "https://www.onlineprinters.nl/p/veganistische-stickers-a5-vierkant",
+      "defaultQty": 100
+    },
+    "PAVQ440": {
+      "label": "square 21 cm",
+      "dimensions": "21.0 × 21.0 cm",
+      "deepLinkBase": "https://www.onlineprinters.nl/p/veganistische-stickers-a4-vierkant",
+      "defaultQty": 100
+    },
+    "PAVQ340": {
+      "label": "square 29.7 cm",
+      "dimensions": "29.7 × 29.7 cm",
+      "deepLinkBase": "https://www.onlineprinters.nl/p/veganistische-stickers-a3-vierkant",
+      "defaultQty": 100
+    },
+    "PAVT340": {
+      "label": "5.0 × 5.0 cm",
+      "dimensions": "5.0 × 5.0 cm",
+      "deepLinkBase": "https://www.onlineprinters.nl/p/veganistische-stickers-5-0-x-5-0-cm",
+      "defaultQty": 100
+    },
+    "PAVH640": {
+      "label": "A6 half",
+      "dimensions": "5.0 × 14.8 cm",
+      "deepLinkBase": "https://www.onlineprinters.nl/p/veganistische-stickers-a6-half",
+      "defaultQty": 100
+    },
+    "PAVH540": {
+      "label": "A5 half",
+      "dimensions": "7.2 × 21.0 cm",
+      "deepLinkBase": "https://www.onlineprinters.nl/p/veganistische-stickers-a5-half",
+      "defaultQty": 100
+    },
+    "PAVD340": {
+      "label": "1/3 A3",
+      "dimensions": "14.0 × 29.7 cm",
+      "deepLinkBase": "https://www.onlineprinters.nl/p/veganistische-stickers-1-3-a3",
+      "defaultQty": 100
+    },
+    "PAVV840": {
+      "label": "5.5 × 8.5 cm",
+      "dimensions": "5.5 × 8.5 cm",
+      "deepLinkBase": "https://www.onlineprinters.nl/p/veganistische-stickers-5-5-x-8-5%a0cm",
+      "defaultQty": 100
+    },
+    "PAVV340": {
+      "label": "4.0 × 12.0 cm",
+      "dimensions": "4.0 × 12.0 cm",
+      "deepLinkBase": "https://www.onlineprinters.nl/p/veganistische-stickers-4-0-x-12-cm",
+      "defaultQty": 100
+    }
+  }
+}

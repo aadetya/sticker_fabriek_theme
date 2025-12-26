@@ -1,0 +1,88 @@
+<section class="sf-surface">
+  <div
+    class="sf-centered-copy"
+    style="
+      padding: {{ section.settings.padding_y }}px 0;
+      {% if section.settings.white_bg %}
+        background: #fff;
+      {% else %}
+        background: var(--sf-bg,#FBF4E9);
+        background: linear-gradient(135deg, color-mix(in srgb, var(--sf-accent,#6CB8A3) 34%, var(--sf-bg,#FBF4E9)), var(--sf-bg,#FBF4E9));
+      {% endif %}
+    "
+  >
+    <div class="sf-centered-copy__inner">
+      {% if section.settings.heading != blank %}
+        <h2 class="sf-centered-copy__heading">{{ section.settings.heading }}</h2>
+      {% endif %}
+      {% if section.settings.text != blank %}
+        <div class="sf-centered-copy__text rte">{{ section.settings.text }}</div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .sf-centered-copy__inner{
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 0 clamp(16px, 4vw, 48px);
+    text-align: center;
+  }
+  .sf-centered-copy__heading{
+    margin: 0;
+    font-family: var(--sf-font-display);
+    font-weight: 900;
+    font-size: clamp(28px, 4vw, 44px);
+    letter-spacing: -0.01em;
+    color: var(--sf-ink-strong);
+  }
+  .sf-centered-copy__text{
+    margin: 14px auto 0;
+    max-width: 72ch;
+    font-family: var(--sf-font-body);
+    font-size: clamp(16px, 1.4vw, 18px);
+    line-height: 1.6;
+    color: rgb(var(--sf-ink-rgb) / 0.85);
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Centered copy",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "white_bg",
+      "label": "White background",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Customise and create with confidence"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Our online printing service lets you design your own stickers, labels, and transfers, all fully customisable in shape, size, and finish. Upload your artwork and order stickers online that stand out, last, and help your brand stick everywhere.</p>"
+    },
+    {
+      "type": "range",
+      "id": "padding_y",
+      "label": "Vertical padding (px)",
+      "min": 24,
+      "max": 140,
+      "step": 4,
+      "default": 72
+    }
+  ],
+  "presets": [
+    {
+      "name": "Centered copy"
+    }
+  ]
+}
+{% endschema %}

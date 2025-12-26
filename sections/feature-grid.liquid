@@ -1,0 +1,56 @@
+{{ 'brand.css' | asset_url | stylesheet_tag }}
+
+<section class="sf-surface" style="padding:48px 0; background:#fff;">
+  <div style="max-width:1200px; margin:0 auto; padding:0 clamp(16px,4vw,48px);">
+    <div class="sf-section-head">
+      <div>
+        <p class="sf-section-eyebrow">{{ section.settings.eyebrow }}</p>
+        <h2 class="sf-section-title">{{ section.settings.heading }}</h2>
+        <p class="sf-section-sub">{{ section.settings.subheading }}</p>
+      </div>
+    </div>
+
+    <div class="sf-grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:22px;">
+      {% for block in section.blocks %}
+        <div class="sf-tile" style="padding:18px; text-align:left;">
+          <div style="width:52px; height:52px; border-radius:12px; background:rgba(108,184,163,0.12); display:flex; align-items:center; justify-content:center; margin-bottom:10px; font-size:20px;">
+            {% if block.settings.icon_text != blank %}
+              <span>{{ block.settings.icon_text }}</span>
+            {% endif %}
+            {% if block.settings.icon_image != blank %}
+              {{ block.settings.icon_image | image_url: width: 104 | image_tag }}
+            {% endif %}
+          </div>
+          <h3 class="sf-tile__title">{{ block.settings.title }}</h3>
+          <p class="sf-tile__desc">{{ block.settings.desc }}</p>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Feature grid",
+  "presets": [
+    { "name": "Feature grid" }
+  ],
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Why choose us" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Premium quality, easy workflows" },
+    { "type": "textarea", "id": "subheading", "label": "Subheading", "default": "Explain your value props here." }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature",
+      "settings": [
+        { "type": "text", "id": "icon_text", "label": "Icon (emoji/text)" },
+        { "type": "image_picker", "id": "icon_image", "label": "Icon image (optional)" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Premium quality" },
+        { "type": "textarea", "id": "desc", "label": "Description", "default": "Explain the value." }
+      ]
+    }
+  ]
+}
+{% endschema %}

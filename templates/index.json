@@ -1,0 +1,275 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "browse_hero_TMJyTc": {
+      "type": "browse-hero",
+      "name": "Browse hero",
+      "settings": {
+        "eyebrow": "Sticker webstore",
+        "heading": "All stickers & labels in one catalog",
+        "subheading": "Browse Stickerit and OnlinePrinters products, filter by shape, material, and more.",
+        "art_image": "shopify://shop_images/generated-image-73.png",
+        "art_image_alt": "",
+        "art_image_width": 520,
+        "browse_link": "shopify://pages/browse",
+        "browse_label": "Browse catalog",
+        "secondary_label": "See materials",
+        "secondary_link": "",
+        "highlight_tags": "Custom, Eco, Fast shipping"
+      }
+    },
+    "flexible_image_grid_KwWwRq": {
+      "type": "flexible-image-grid",
+      "blocks": {
+        "image_BYcrMa": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Hcd40de8fc046493982fda5790d5ea494w.avif",
+            "alt": "",
+            "link": "",
+            "caption": "Indoor",
+            "col_span_desktop": 3,
+            "row_span_desktop": 4,
+            "col_span_mobile": 2,
+            "row_span_mobile": 3
+          }
+        },
+        "image_Ymnedr": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/gallery_1.jpg",
+            "alt": "",
+            "link": "",
+            "caption": "Outdoor",
+            "col_span_desktop": 3,
+            "row_span_desktop": 4,
+            "col_span_mobile": 2,
+            "row_span_mobile": 3
+          }
+        },
+        "image_mfhMQq": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Hcd40de8fc046493982fda5790d5ea494w.avif",
+            "alt": "",
+            "link": "",
+            "caption": "Vinyl",
+            "col_span_desktop": 3,
+            "row_span_desktop": 4,
+            "col_span_mobile": 2,
+            "row_span_mobile": 3
+          }
+        },
+        "image_eY7BHQ": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/3845878-eco-natural-fsc-stickers.webp",
+            "alt": "",
+            "link": "",
+            "caption": "Eco-friendly",
+            "col_span_desktop": 3,
+            "row_span_desktop": 4,
+            "col_span_mobile": 2,
+            "row_span_mobile": 3
+          }
+        }
+      },
+      "block_order": [
+        "image_BYcrMa",
+        "image_Ymnedr",
+        "image_mfhMQq",
+        "image_eY7BHQ"
+      ],
+      "name": "Flexible image grid (4-up)",
+      "settings": {
+        "eyebrow": "",
+        "heading": "",
+        "subheading": "",
+        "cta_label": "",
+        "cta_link": "",
+        "padding": 48,
+        "gap": 16,
+        "row_height": 72,
+        "columns_desktop": 12
+      }
+    },
+    "centered_copy_pPfUze": {
+      "type": "centered-copy",
+      "name": "Centered copy",
+      "settings": {
+        "white_bg": false,
+        "heading": "Customise and create with confidence",
+        "text": "<p>Our online printing service lets you design your own stickers, labels, and transfers, all fully customisable in shape, size, and finish. Upload your artwork and order stickers online that stand out, last, and help your brand stick everywhere.</p>",
+        "padding_y": 72
+      }
+    },
+    "flexible_image_grid_KP48Pc": {
+      "type": "flexible-image-grid",
+      "blocks": {
+        "image_gmNiAz": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/GLITTERS.avif",
+            "alt": "",
+            "link": "",
+            "caption": "New arrivals",
+            "col_span_desktop": 6,
+            "row_span_desktop": 5,
+            "col_span_mobile": 4,
+            "row_span_mobile": 4
+          }
+        },
+        "image_JYXfLd": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/stickerpacks-EXAMPLE.webp",
+            "alt": "",
+            "link": "",
+            "caption": "Sticker packs",
+            "col_span_desktop": 6,
+            "row_span_desktop": 5,
+            "col_span_mobile": 4,
+            "row_span_mobile": 4
+          }
+        }
+      },
+      "block_order": [
+        "image_gmNiAz",
+        "image_JYXfLd"
+      ],
+      "name": "Flexible image grid (collage)",
+      "settings": {
+        "eyebrow": "",
+        "heading": "",
+        "subheading": "",
+        "cta_label": "",
+        "cta_link": "",
+        "padding": 48,
+        "gap": 16,
+        "row_height": 72,
+        "columns_desktop": 12
+      }
+    },
+    "howto_video_split_gtfedn": {
+      "type": "howto-video-split",
+      "blocks": {
+        "step_zNE9Xb": {
+          "type": "step",
+          "settings": {
+            "text": "Upload your design"
+          }
+        },
+        "step_jewV7W": {
+          "type": "step",
+          "settings": {
+            "text": "Choose material & shape"
+          }
+        },
+        "step_QjMVqA": {
+          "type": "step",
+          "settings": {
+            "text": "Add to cart & checkout"
+          }
+        }
+      },
+      "block_order": [
+        "step_zNE9Xb",
+        "step_jewV7W",
+        "step_QjMVqA"
+      ],
+      "name": "How-to + video",
+      "settings": {
+        "white_bg": false,
+        "heading": "Fast order, live proof, free shipping",
+        "intro": "Ordering at StickerApp is easy:",
+        "note": "We review every order and ensure fast global delivery.",
+        "button_label": "Make custom stickers",
+        "button_link": "",
+        "button_bg": "#ffd400",
+        "button_text": "#1c1c1a",
+        "video_link": "",
+        "fallback_link": "",
+        "aria_label": "Play video",
+        "open_in_new_tab": true,
+        "padding_y": 84
+      }
+    },
+    "faq_split_Bhw7JY": {
+      "type": "faq-split",
+      "blocks": {
+        "faq_Mytii7": {
+          "type": "faq",
+          "settings": {
+            "question": "How long does it take from order to delivery?",
+            "answer": "<p>Delivery times depend on the product and options selected. You’ll see an estimated delivery date at checkout.</p>",
+            "open_by_default": false
+          }
+        },
+        "faq_yVdL6y": {
+          "type": "faq",
+          "settings": {
+            "question": "Can I rush my order for faster delivery?",
+            "answer": "<p>Delivery times depend on the product and options selected. You’ll see an estimated delivery date at checkout.</p>",
+            "open_by_default": false
+          }
+        },
+        "faq_cq8KNp": {
+          "type": "faq",
+          "settings": {
+            "question": "What are the payment options?",
+            "answer": "<p>Delivery times depend on the product and options selected. You’ll see an estimated delivery date at checkout.</p>",
+            "open_by_default": false
+          }
+        },
+        "faq_F9HBPE": {
+          "type": "faq",
+          "settings": {
+            "question": "Can I track my order?",
+            "answer": "<p>Delivery times depend on the product and options selected. You’ll see an estimated delivery date at checkout.</p>",
+            "open_by_default": false
+          }
+        },
+        "faq_mQpFGE": {
+          "type": "faq",
+          "settings": {
+            "question": "What is your most popular material?",
+            "answer": "<p>Delivery times depend on the product and options selected. You’ll see an estimated delivery date at checkout.</p>",
+            "open_by_default": false
+          }
+        }
+      },
+      "block_order": [
+        "faq_Mytii7",
+        "faq_yVdL6y",
+        "faq_cq8KNp",
+        "faq_F9HBPE",
+        "faq_mQpFGE"
+      ],
+      "name": "FAQ split",
+      "settings": {
+        "white_bg": false,
+        "heading": "StickerFabriek",
+        "support_text": "Explore more questions and answers in our",
+        "support_link_label": "support",
+        "support_link": "",
+        "padding_y": 84
+      }
+    }
+  },
+  "order": [
+    "browse_hero_TMJyTc",
+    "flexible_image_grid_KwWwRq",
+    "centered_copy_pPfUze",
+    "flexible_image_grid_KP48Pc",
+    "howto_video_split_gtfedn",
+    "faq_split_Bhw7JY"
+  ]
+}

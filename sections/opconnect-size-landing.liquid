@@ -1,0 +1,470 @@
+{{ 'opconnect-landing.css' | asset_url | stylesheet_tag }}
+
+{%- assign resolved_product_url = section.settings.product_url | strip -%}
+{%- if resolved_product_url == blank and page != blank and page.handle != blank -%}
+  {%- assign resolved_product_url = '/products/' | append: page.handle -%}
+{%- endif -%}
+
+{%- assign hero_heading = section.settings.hero_heading | strip -%}
+{%- if hero_heading == blank and page != blank -%}
+  {%- assign hero_heading = page.title -%}
+{%- endif -%}
+
+{%- assign size_map_metafield = section.settings.size_map_metafield | default: 'custom.opconnect_size_map' | strip -%}
+{%- assign metafield_parts = size_map_metafield | split: '.' -%}
+{%- assign metafield_namespace = metafield_parts | first | strip -%}
+{%- assign metafield_key = metafield_parts | last | strip -%}
+
+{%- assign size_map_mf = blank -%}
+{%- if page != blank and metafield_namespace != blank and metafield_key != blank -%}
+  {%- assign size_map_mf = page.metafields[metafield_namespace][metafield_key] -%}
+{%- endif -%}
+
+{%- assign size_map_source = 'metafield.value (direct)' -%}
+{%- assign size_map = size_map_mf.value | default: size_map_mf -%}
+{%- assign sizes = size_map.sizes | default: size_map['sizes'] -%}
+
+{%- capture size_map_raw_string -%}{{ size_map_mf.value }}{%- endcapture -%}
+{%- assign size_map_raw_string = size_map_raw_string | strip -%}
+{%- if sizes == blank and size_map_raw_string == blank -%}
+  {%- capture size_map_raw_string -%}{{ size_map_mf }}{%- endcapture -%}
+  {%- assign size_map_raw_string = size_map_raw_string | strip -%}
+{%- endif -%}
+
+{%- comment -%}
+  NOTE: Shopify Liquid does not support a `parse_json` filter in all themes.
+  For JSON metafields, use `.value` (object) and render via `| json` for JS.
+{%- endcomment -%}
+
+{%- if sizes == blank and size_map != blank -%}
+  {%- assign first_pair = size_map | first -%}
+  {%- assign first_entry = first_pair[1] -%}
+  {%- if first_entry != blank -%}
+    {%- if first_entry.label != blank or first_entry.deepLinkBase != blank -%}
+      {%- assign sizes = size_map -%}
+      {%- assign size_map_source = 'sizes-only map (heuristic)' -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- endif -%}
+
+{%- assign map_delimiter = size_map.labelDelimiter | default: size_map.delimiter | default: '...' | strip -%}
+
+<section
+  class="opc-landing sf-surface"
+>
+  <div class="opc-landing__wrap">
+    <aside class="opc-landing__nav">
+      {% if section.settings.sidebar_menu != blank %}
+        <ul>
+          {% for link in section.settings.sidebar_menu.links %}
+            <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    </aside>
+
+    <main class="opc-landing__main">
+      {% if section.settings.hero_image or hero_heading != blank %}
+        <div class="opc-landing__hero">
+          <div class="opc-landing__hero-bg">
+            {% if section.settings.hero_image != blank %}
+              {{ section.settings.hero_image | image_url: width: 2000 | image_tag: class: 'opc-landing__hero-img' }}
+            {% else %}
+              <div class="opc-landing__hero-img" style="background: rgba(0,0,0,0.04);"></div>
+            {% endif %}
+            {% if hero_heading != blank %}
+              <div class="opc-landing__hero-content">{{ hero_heading }}</div>
+            {% endif %}
+          </div>
+        </div>
+      {% endif %}
+
+      {%- assign has_tiles_or_groups = false -%}
+      {%- for b in section.blocks -%}
+        {%- if b.type == 'group' or b.type == 'tile' -%}
+          {%- assign has_tiles_or_groups = true -%}
+          {%- break -%}
+        {%- endif -%}
+      {%- endfor -%}
+
+      {%- if has_tiles_or_groups -%}
+        {%- assign group_blocks_count = 0 -%}
+        {%- for b in section.blocks -%}
+          {%- if b.type == 'group' -%}{%- assign group_blocks_count = group_blocks_count | plus: 1 -%}{%- endif -%}
+        {%- endfor -%}
+
+        {%- if section.settings.show_group_nav and group_blocks_count > 1 -%}
+          <div class="opc-landing__group-nav">
+            {%- for grp in section.blocks -%}
+              {%- if grp.type == 'group' -%}
+                {%- assign group_title = grp.settings.title | default: '' | strip -%}
+                {%- if group_title != blank -%}
+                  <a href="#{{ group_title | handleize }}" class="opc-landing__group-nav-link">{{ group_title }}</a>
+                {%- endif -%}
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+
+        {%- capture tile_svg -%}
+          <svg width="110" height="110" viewBox="0 0 110 110" aria-hidden="true" focusable="false">
+            <rect x="18" y="10" width="60" height="90" fill="none" stroke="rgba(0,0,0,0.35)" stroke-width="2"></rect>
+            <rect x="58" y="60" width="24" height="34" fill="none" stroke="orange" stroke-width="2"></rect>
+          </svg>
+        {%- endcapture -%}
+
+        {%- assign grid_open = false -%}
+
+        {%- for block in section.blocks -%}
+          {%- case block.type -%}
+
+            {%- when 'group' -%}
+              {%- assign group_title = block.settings.title | default: '' | strip -%}
+              {%- assign group_desc = block.settings.description | default: '' | strip -%}
+
+              {%- if group_title != blank -%}
+                {%- if grid_open -%}
+                  </div>
+                  {%- assign grid_open = false -%}
+                {%- endif -%}
+
+                <h2 class="opc-landing__group" id="{{ group_title | handleize }}" {{ block.shopify_attributes }}>
+                  {{ group_title }}
+                </h2>
+                {%- if group_desc != blank -%}
+                  <p class="opc-landing__group-desc">{{ group_desc }}</p>
+                {%- endif -%}
+
+                <div class="opc-landing__grid">
+                  {%- assign grid_open = true -%}
+              {%- endif -%}
+
+            {%- when 'tile' -%}
+              {%- assign tile_size_key = block.settings.size_key | default: '' | strip -%}
+              {%- assign tile_label = block.settings.label | default: tile_size_key | strip -%}
+              {%- assign tile_dims = block.settings.dimensions | default: '' | strip -%}
+              {%- assign tile_desc = block.settings.description | default: '' | strip -%}
+              {%- assign tile_img = block.settings.image -%}
+              {%- assign tile_href = block.settings.url | default: '' | strip -%}
+
+              {%- if tile_size_key != blank or tile_href != blank -%}
+                {%- unless grid_open -%}
+                  <div class="opc-landing__grid">
+                    {%- assign grid_open = true -%}
+                {%- endunless -%}
+
+                {%- if tile_href == blank -%}
+                  {%- assign tile_href = resolved_product_url -%}
+                  {%- if tile_href contains '?' -%}
+                    {%- assign tile_href = tile_href | append: '&' -%}
+                  {%- else -%}
+                    {%- assign tile_href = tile_href | append: '?' -%}
+                  {%- endif -%}
+                  {%- assign size_key_enc = tile_size_key | url_encode -%}
+                  {%- assign tile_href = tile_href | append: 'size=' | append: size_key_enc -%}
+                {%- endif -%}
+
+                <a class="opc-tile" href="{{ tile_href }}" {{ block.shopify_attributes }}>
+                  <div class="opc-tile__img">
+                    {% if tile_img != blank %}
+                      {{ tile_img | image_url: width: 600 | image_tag }}
+                    {% else %}
+                      {{ tile_svg }}
+                    {% endif %}
+                  </div>
+                  <div class="opc-tile__label">{{ tile_label }}</div>
+                  {%- if tile_desc != blank -%}<div class="opc-tile__desc">{{ tile_desc }}</div>{%- endif -%}
+                  {%- if tile_dims != blank -%}<div class="opc-tile__dims">{{ tile_dims }}</div>{%- endif -%}
+                  <div class="opc-tile__cta">Select size →</div>
+                </a>
+              {%- endif -%}
+
+          {%- endcase -%}
+        {%- endfor -%}
+
+        {%- if grid_open -%}
+          </div>
+        {%- endif -%}
+
+      {%- else -%}
+      {%- if sizes == blank -%}
+        <p style="font-size:14px; color: rgba(0,0,0,0.72); margin: 12px 0;">
+          Missing size map. Set the page metafield <code>{{ size_map_metafield }}</code> to a JSON object containing a <code>sizes</code> map.
+        </p>
+
+        {%- if request.design_mode -%}
+          <details style="margin: 12px 0; font-size: 12px; color: rgba(0,0,0,0.7);">
+            <summary style="cursor: pointer;">Debug (OP size landing)</summary>
+            <div style="margin-top: 8px;">
+              <div><strong>page.handle:</strong> {{ page.handle | default: '(blank)' }}</div>
+              <div><strong>product_url:</strong> {{ resolved_product_url | default: '(blank)' }}</div>
+              <div><strong>metafield path:</strong> <code>{{ size_map_metafield }}</code></div>
+              <div><strong>metafield present:</strong> {% if size_map_mf != blank %}yes{% else %}no{% endif %}</div>
+              <div><strong>metafield type:</strong> {{ size_map_mf.type | default: '(unknown)' }}</div>
+              <div><strong>map source:</strong> {{ size_map_source }}</div>
+              <div><strong>inline chars:</strong> {{ size_map_raw_string.size | default: 0 }}</div>
+              <div><strong>inline start:</strong> <code>{{ size_map_raw_string | slice: 0, 1 }}</code></div>
+              <div><strong>inline raw (truncated):</strong> <code>{{ size_map_raw_string | escape | slice: 0, 240 }}</code></div>
+              <div><strong>hint:</strong> Use a <em>Page</em> metafield definition of type <em>JSON</em>, and paste the full map (including the <code>sizes</code> object).</div>
+            </div>
+          </details>
+        {%- endif -%}
+      {%- else -%}
+        {%- assign preferred_groups = 'Rond|Ovaal|Vierkant|DIN-formaten|Speciale formaten' | split: '|' -%}
+
+        {%- assign groups_seen = '' -%}
+        {%- for pair in sizes -%}
+          {%- assign size_key = pair[0] | strip -%}
+          {%- assign entry = pair[1] -%}
+          {%- assign label = entry.label | default: size_key | strip -%}
+          {%- assign lower = label | downcase -%}
+          {%- assign explicit_group = entry.group | default: '' | strip -%}
+
+          {%- assign group_name = 'Speciale formaten' -%}
+
+          {%- if explicit_group != blank -%}
+            {%- assign group_name = explicit_group -%}
+          {%- elsif map_delimiter != blank and label contains map_delimiter -%}
+            {%- assign parts = label | split: map_delimiter -%}
+            {%- assign group_name = parts | first | strip -%}
+          {%- elsif lower contains 'vierkant' or lower contains 'square' -%}
+            {%- assign group_name = 'Vierkant' -%}
+          {%- elsif lower contains 'rond' or lower contains 'round' -%}
+            {%- assign group_name = 'Rond' -%}
+          {%- elsif lower contains 'ovaal' or lower contains 'oval' -%}
+            {%- assign group_name = 'Ovaal' -%}
+          {%- else -%}
+            {%- assign first_char = lower | slice: 0, 1 -%}
+            {%- assign second_char = lower | slice: 1, 1 -%}
+            {%- if label == 'DL' -%}
+              {%- if lower contains 'half' -%}
+                {%- assign group_name = 'Speciale formaten' -%}
+              {%- else -%}
+                {%- assign group_name = 'DIN-formaten' -%}
+              {%- endif -%}
+            {%- elsif first_char == 'a' and '0123456789' contains second_char -%}
+              {%- if lower contains 'half' -%}
+                {%- assign group_name = 'Speciale formaten' -%}
+              {%- else -%}
+                {%- assign group_name = 'DIN-formaten' -%}
+              {%- endif -%}
+            {%- endif -%}
+          {%- endif -%}
+
+          {%- assign groups_seen = groups_seen | append: group_name | append: '|' -%}
+        {%- endfor -%}
+
+        {%- assign groups_seen = groups_seen | split: '|' | uniq -%}
+
+        {%- assign groups_with_tiles = '' -%}
+        {%- for group in preferred_groups -%}
+          {%- if groups_seen contains group -%}
+            {%- assign groups_with_tiles = groups_with_tiles | append: group | append: '|' -%}
+          {%- endif -%}
+        {%- endfor -%}
+
+        {%- for group in groups_seen -%}
+          {%- if group != blank -%}
+            {%- unless preferred_groups contains group -%}
+              {%- assign groups_with_tiles = groups_with_tiles | append: group | append: '|' -%}
+            {%- endunless -%}
+          {%- endif -%}
+        {%- endfor -%}
+
+        {%- assign groups_with_tiles = groups_with_tiles | split: '|' -%}
+        {%- assign groups_with_tiles_count = 0 -%}
+        {%- for group in groups_with_tiles -%}
+          {%- if group != blank -%}
+            {%- assign groups_with_tiles_count = groups_with_tiles_count | plus: 1 -%}
+          {%- endif -%}
+        {%- endfor -%}
+
+        {%- if groups_with_tiles_count == 0 -%}
+          <p style="font-size:14px; color: rgba(0,0,0,0.72); margin: 12px 0;">
+            Size map loaded, but no sizes could be read. Double-check that <code>{{ size_map_metafield }}</code> is a JSON object with a <code>sizes</code> map (object), not an empty value.
+          </p>
+
+          {%- if request.design_mode -%}
+            <details style="margin: 12px 0; font-size: 12px; color: rgba(0,0,0,0.7);">
+              <summary style="cursor: pointer;">Debug (OP size landing)</summary>
+              <div style="margin-top: 8px;">
+                <div><strong>page.handle:</strong> {{ page.handle | default: '(blank)' }}</div>
+                <div><strong>product_url:</strong> {{ resolved_product_url | default: '(blank)' }}</div>
+                <div><strong>metafield path:</strong> <code>{{ size_map_metafield }}</code></div>
+                <div><strong>metafield present:</strong> {% if size_map_mf != blank %}yes{% else %}no{% endif %}</div>
+                <div><strong>metafield type:</strong> {{ size_map_mf.type | default: '(unknown)' }}</div>
+                <div><strong>map source:</strong> {{ size_map_source }}</div>
+                <div><strong>sizes entries:</strong> {{ sizes.size | default: 0 }}</div>
+                <div><strong>inline chars:</strong> {{ size_map_raw_string.size | default: 0 }}</div>
+                <div><strong>inline raw (truncated):</strong> <code>{{ size_map_raw_string | escape | slice: 0, 240 }}</code></div>
+              </div>
+            </details>
+          {%- endif -%}
+        {%- else -%}
+        {%- if section.settings.show_group_nav and groups_with_tiles_count > 1 -%}
+          <div class="opc-landing__group-nav">
+            {%- for group in groups_with_tiles -%}
+              {%- if group != blank -%}
+                <a href="#{{ group | handleize }}" class="opc-landing__group-nav-link">{{ group }}</a>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+
+        {%- capture tile_svg -%}
+          <svg width="110" height="110" viewBox="0 0 110 110" aria-hidden="true" focusable="false">
+            <rect x="18" y="10" width="60" height="90" fill="none" stroke="rgba(0,0,0,0.35)" stroke-width="2"></rect>
+            <rect x="58" y="60" width="24" height="34" fill="none" stroke="orange" stroke-width="2"></rect>
+          </svg>
+        {%- endcapture -%}
+
+        {%- for group in groups_with_tiles -%}
+          {%- if group != blank -%}
+            <h2 class="opc-landing__group" id="{{ group | handleize }}">{{ group }}</h2>
+
+            <div class="opc-landing__grid">
+              {%- for pair in sizes -%}
+                {%- assign size_key = pair[0] | strip -%}
+                {%- assign entry = pair[1] -%}
+                {%- assign label = entry.label | default: size_key | strip -%}
+                {%- assign lower = label | downcase -%}
+                {%- assign dimensions = entry.dimensions | default: '' | strip -%}
+                {%- assign explicit_group = entry.group | default: '' | strip -%}
+
+                {%- assign group_name = 'Speciale formaten' -%}
+                {%- assign tile_label = label -%}
+
+                {%- if explicit_group != blank -%}
+                  {%- assign group_name = explicit_group -%}
+                {%- elsif map_delimiter != blank and label contains map_delimiter -%}
+                  {%- assign parts = label | split: map_delimiter -%}
+                  {%- assign group_name = parts | first | strip -%}
+                  {%- assign tile_label = parts | last | strip -%}
+                {%- elsif lower contains 'vierkant' or lower contains 'square' -%}
+                  {%- assign group_name = 'Vierkant' -%}
+                {%- elsif lower contains 'rond' or lower contains 'round' -%}
+                  {%- assign group_name = 'Rond' -%}
+                  {%- if label contains ', ' -%}
+                    {%- assign tile_label = label | split: ', ' | last | strip -%}
+                  {%- endif -%}
+                {%- elsif lower contains 'ovaal' or lower contains 'oval' -%}
+                  {%- assign group_name = 'Ovaal' -%}
+                  {%- assign tile_label = tile_label | remove_first: 'Ovaal ' | remove_first: 'ovaal ' | remove_first: 'Oval ' | remove_first: 'oval ' | strip -%}
+                {%- else -%}
+                  {%- assign first_char = lower | slice: 0, 1 -%}
+                  {%- assign second_char = lower | slice: 1, 1 -%}
+                  {%- if label == 'DL' -%}
+                    {%- if lower contains 'half' -%}
+                      {%- assign group_name = 'Speciale formaten' -%}
+                    {%- else -%}
+                      {%- assign group_name = 'DIN-formaten' -%}
+                    {%- endif -%}
+                  {%- elsif first_char == 'a' and '0123456789' contains second_char -%}
+                    {%- if lower contains 'half' -%}
+                      {%- assign group_name = 'Speciale formaten' -%}
+                    {%- else -%}
+                      {%- assign group_name = 'DIN-formaten' -%}
+                    {%- endif -%}
+                  {%- endif -%}
+                {%- endif -%}
+
+                {%- if group_name == group -%}
+                  {%- assign href = resolved_product_url -%}
+                  {%- if href contains '?' -%}
+                    {%- assign href = href | append: '&' -%}
+                  {%- else -%}
+                    {%- assign href = href | append: '?' -%}
+                  {%- endif -%}
+                  {%- assign size_key_enc = size_key | url_encode -%}
+                  {%- assign href = href | append: 'size=' | append: size_key_enc -%}
+
+                  <a class="opc-tile" href="{{ href }}">
+                    <div class="opc-tile__img">{{ tile_svg }}</div>
+                    <div class="opc-tile__label">{{ tile_label }}</div>
+                    {%- if dimensions != blank -%}<div class="opc-tile__dims">{{ dimensions }}</div>{%- endif -%}
+                    <div class="opc-tile__cta">Select size →</div>
+                  </a>
+                {%- endif -%}
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
+	        {%- endfor -%}
+	        {%- endif -%}
+	      {%- endif -%}
+	    {%- endif -%}
+
+	    </main>
+	  </div>
+	</section>
+
+{% schema %}
+{
+  "name": "OP: Size landing (auto)",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Add Group/Tile blocks to make headings/tiles editable in the theme editor. If no blocks are added, tiles are auto-rendered from the Page metafield below."
+    },
+    {
+      "type": "text",
+      "id": "size_map_metafield",
+      "label": "Size map metafield",
+      "default": "custom.opconnect_size_map",
+      "info": "Page metafield in namespace.key format."
+    },
+    {
+      "type": "text",
+      "id": "product_url",
+      "label": "Target Shopify product URL",
+      "info": "If blank, defaults to /products/<page-handle>."
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Hero background image"
+    },
+    {
+      "type": "text",
+      "id": "hero_heading",
+      "label": "Hero heading",
+      "info": "If blank, defaults to the page title."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_group_nav",
+      "label": "Show group navigation",
+      "default": true
+    },
+    {
+      "type": "link_list",
+      "id": "sidebar_menu",
+      "label": "Sidebar menu"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "group",
+      "name": "Group heading",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "DIN-formaten" },
+        { "type": "textarea", "id": "description", "label": "Description" }
+      ]
+    },
+    {
+      "type": "tile",
+      "name": "Size tile",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "A6" },
+        { "type": "textarea", "id": "description", "label": "Description" },
+        { "type": "text", "id": "dimensions", "label": "Dimensions", "default": "10.5 × 14.8 cm" },
+        { "type": "text", "id": "size_key", "label": "Query param size (ARTICLE_NUMBER)", "default": "PALA640" },
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "url", "id": "url", "label": "Override link URL", "info": "Optional. If set, this URL is used instead of product_url?size=..." }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "OP: Size landing (auto)" }
+  ]
+}
+{% endschema %}

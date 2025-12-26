@@ -1,0 +1,54 @@
+{
+  "landingUrl": "/pages/3d-stickers",
+  "parentToken": "X81",
+  "parentTokens": [
+    { "token": "X81", "label": "PVC-folie, glanzend, sterk hechtend" },
+    { "token": "X82", "label": "PVC-folie, glanzend, extra sterk hechtend" }
+  ],
+  "delimiter": "...",
+  "defaultSize": "P3DR340",
+  "sizes": {
+    "P3DO540": {
+      "label": "Round, 1.5 cm",
+      "dimensions": "1.5 × 1.5 cm",
+      "deepLinkBase": "https://www.onlineprinters.nl/p/doming-stickers-rond-15mm",
+      "defaultQty": 5
+    },
+    "P3DR140": {
+      "label": "Round, 3 cm",
+      "dimensions": "3.0 × 3.0 cm",
+      "deepLinkBase": "https://www.onlineprinters.nl/p/doming-stickers-rond-30mm",
+      "defaultQty": 5
+    },
+    "P3DR340": {
+      "label": "Round, 4.5 cm",
+      "dimensions": "4.5 × 4.5 cm",
+      "deepLinkBase": "https://www.onlineprinters.nl/p/doming-stickers-rond-45mm",
+      "defaultQty": 5
+    },
+    "P3D6O40": {
+      "label": "Round, 6 cm",
+      "dimensions": "6.0 × 6.0 cm",
+      "deepLinkBase": "https://www.onlineprinters.nl/p/doming-stickers-rond-60mm",
+      "defaultQty": 5
+    },
+    "P3D8O40": {
+      "label": "Round, 7.5 cm",
+      "dimensions": "7.5 × 7.5 cm",
+      "deepLinkBase": "https://www.onlineprinters.nl/p/doming-stickers-rond-75mm",
+      "defaultQty": 5
+    },
+    "P3DO740": {
+      "label": "Oval, 4.8×7.0 cm",
+      "dimensions": "4.8 × 7.0 cm",
+      "deepLinkBase": "https://www.onlineprinters.nl/p/doming-stickers-ovaal-48x70mm",
+      "defaultQty": 5
+    },
+    "P3DFF40": {
+      "label": "Free format selection",
+      "dimensions": "Custom",
+      "deepLinkBase": "https://www.onlineprinters.nl/p/3d-sticker-vrije-formaatkeuze-4-0-kleurig",
+      "defaultQty": 10
+    }
+  }
+}

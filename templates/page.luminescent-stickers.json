@@ -1,0 +1,418 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "opconnect-size-landing",
+      "blocks": {
+        "group_d3pC_H": {
+          "type": "group",
+          "settings": {
+            "title": "Rond",
+            "description": ""
+          }
+        },
+        "tile_xIGUQY": {
+          "type": "tile",
+          "settings": {
+            "label": "4.5 cm",
+            "description": "",
+            "dimensions": "4.5 × 4.5 cm",
+            "size_key": "PAQR340",
+            "image": "",
+            "url": ""
+          }
+        },
+        "tile_dXHCmJ": {
+          "type": "tile",
+          "settings": {
+            "label": "6.5 cm",
+            "description": "",
+            "dimensions": "6.5 × 6.5 cm",
+            "size_key": "PAQO040",
+            "image": "",
+            "url": ""
+          }
+        },
+        "tile_48VOqk": {
+          "type": "tile",
+          "settings": {
+            "label": "8.5 cm",
+            "description": "",
+            "dimensions": "8.5 × 8.5 cm",
+            "size_key": "PAQO140",
+            "image": "",
+            "url": ""
+          }
+        },
+        "tile_Ny1U6e": {
+          "type": "tile",
+          "settings": {
+            "label": "9.5 cm",
+            "description": "",
+            "dimensions": "9.5 × 9.5 cm",
+            "size_key": "PAQR640",
+            "image": "",
+            "url": ""
+          }
+        },
+        "tile_UAMG2K": {
+          "type": "tile",
+          "settings": {
+            "label": "10 cm",
+            "description": "",
+            "dimensions": "10.0 × 10.0 cm",
+            "size_key": "PAQO340",
+            "image": "",
+            "url": ""
+          }
+        },
+        "tile_c8q32P": {
+          "type": "tile",
+          "settings": {
+            "label": "12 cm",
+            "description": "",
+            "dimensions": "12.0 × 12.0 cm",
+            "size_key": "PAQO940",
+            "image": "",
+            "url": ""
+          }
+        },
+        "tile_lS-OAD": {
+          "type": "tile",
+          "settings": {
+            "label": "21 cm",
+            "description": "",
+            "dimensions": "21.0 × 21.0 cm",
+            "size_key": "PAQR440",
+            "image": "",
+            "url": ""
+          }
+        },
+        "group_wyaUGB": {
+          "type": "group",
+          "settings": {
+            "title": "Ovaal",
+            "description": ""
+          }
+        },
+        "tile_GQZKjA": {
+          "type": "tile",
+          "settings": {
+            "label": "Oval, 4.8×7.0 cm",
+            "description": "",
+            "dimensions": "4.8 × 7.0 cm",
+            "size_key": "PAQO740",
+            "image": "",
+            "url": ""
+          }
+        },
+        "tile_XlU2ht": {
+          "type": "tile",
+          "settings": {
+            "label": "Oval, 6.8×9.8 cm",
+            "description": "",
+            "dimensions": "6.8 × 9.8 cm",
+            "size_key": "PAQO840",
+            "image": "",
+            "url": ""
+          }
+        },
+        "tile_shYB8p": {
+          "type": "tile",
+          "settings": {
+            "label": "Oval, 9.5×14.5 cm",
+            "description": "",
+            "dimensions": "9.5 × 14.5 cm",
+            "size_key": "PAQO640",
+            "image": "",
+            "url": ""
+          }
+        },
+        "group_9r_oOA": {
+          "type": "group",
+          "settings": {
+            "title": "Vierkant",
+            "description": ""
+          }
+        },
+        "tile_AEJe5g": {
+          "type": "tile",
+          "settings": {
+            "label": "square 10.5 cm",
+            "description": "",
+            "dimensions": "10.5 × 10.5 cm",
+            "size_key": "PAQQ640",
+            "image": "",
+            "url": ""
+          }
+        },
+        "tile_RKIQhv": {
+          "type": "tile",
+          "settings": {
+            "label": "square 14.8 cm",
+            "description": "",
+            "dimensions": "14.8 × 14.8 cm",
+            "size_key": "PAQQ540",
+            "image": "",
+            "url": ""
+          }
+        },
+        "tile_bfUzRX": {
+          "type": "tile",
+          "settings": {
+            "label": "square 21 cm",
+            "description": "",
+            "dimensions": "21.0 × 21.0 cm",
+            "size_key": "PAQQ440",
+            "image": "",
+            "url": ""
+          }
+        },
+        "tile_R6amMi": {
+          "type": "tile",
+          "settings": {
+            "label": "square 29.7 cm",
+            "description": "",
+            "dimensions": "29.7 × 29.7 cm",
+            "size_key": "PAQQ340",
+            "image": "",
+            "url": ""
+          }
+        },
+        "group_u7Bn8f": {
+          "type": "group",
+          "settings": {
+            "title": "DIN-formaten",
+            "description": ""
+          }
+        },
+        "tile__Mnm1f": {
+          "type": "tile",
+          "settings": {
+            "label": "A8",
+            "description": "",
+            "dimensions": "5.2 × 7.4 cm",
+            "size_key": "PAQA840",
+            "image": "",
+            "url": ""
+          }
+        },
+        "tile_s7Upr7": {
+          "type": "tile",
+          "settings": {
+            "label": "A7",
+            "description": "",
+            "dimensions": "7.4 × 10.5 cm",
+            "size_key": "PAQA740",
+            "image": "",
+            "url": ""
+          }
+        },
+        "tile_6F9wpx": {
+          "type": "tile",
+          "settings": {
+            "label": "A6",
+            "description": "",
+            "dimensions": "10.5 × 14.8 cm",
+            "size_key": "PAQA640",
+            "image": "",
+            "url": ""
+          }
+        },
+        "tile_1eyo5g": {
+          "type": "tile",
+          "settings": {
+            "label": "A5",
+            "description": "",
+            "dimensions": "14.8 × 21.0 cm",
+            "size_key": "PAQA540",
+            "image": "",
+            "url": ""
+          }
+        },
+        "tile_FC_Jl1": {
+          "type": "tile",
+          "settings": {
+            "label": "A4",
+            "description": "",
+            "dimensions": "21.0 × 29.7 cm",
+            "size_key": "PAQA440",
+            "image": "",
+            "url": ""
+          }
+        },
+        "tile_NjPo6G": {
+          "type": "tile",
+          "settings": {
+            "label": "A3",
+            "description": "",
+            "dimensions": "29.7 × 42.0 cm",
+            "size_key": "PAQA340",
+            "image": "",
+            "url": ""
+          }
+        },
+        "tile_vq6q23": {
+          "type": "tile",
+          "settings": {
+            "label": "A2",
+            "description": "",
+            "dimensions": "42.0 × 59.4 cm",
+            "size_key": "PAQA240",
+            "image": "",
+            "url": ""
+          }
+        },
+        "tile_VysVXb": {
+          "type": "tile",
+          "settings": {
+            "label": "DL",
+            "description": "",
+            "dimensions": "10.5 × 21.0 cm",
+            "size_key": "PAQDL40",
+            "image": "",
+            "url": ""
+          }
+        },
+        "group_Zwr0x0": {
+          "type": "group",
+          "settings": {
+            "title": "Speciale formaten",
+            "description": ""
+          }
+        },
+        "tile_NPMQpu": {
+          "type": "tile",
+          "settings": {
+            "label": "Free format selection",
+            "description": "",
+            "dimensions": "Custom",
+            "size_key": "PAQFF40",
+            "image": "",
+            "url": ""
+          }
+        },
+        "tile_jPonA3": {
+          "type": "tile",
+          "settings": {
+            "label": "5.0 × 5.0 cm",
+            "description": "",
+            "dimensions": "5.0 × 5.0 cm",
+            "size_key": "PAQT340",
+            "image": "",
+            "url": ""
+          }
+        },
+        "tile_PDBCc3": {
+          "type": "tile",
+          "settings": {
+            "label": "A6 half",
+            "description": "",
+            "dimensions": "5.0 × 14.8 cm",
+            "size_key": "PAQH640",
+            "image": "",
+            "url": ""
+          }
+        },
+        "tile_lRq6VB": {
+          "type": "tile",
+          "settings": {
+            "label": "A5 half",
+            "description": "",
+            "dimensions": "7.2 × 21.0 cm",
+            "size_key": "PAQH540",
+            "image": "",
+            "url": ""
+          }
+        },
+        "tile_620huN": {
+          "type": "tile",
+          "settings": {
+            "label": "1/3 A3",
+            "description": "",
+            "dimensions": "14.0 × 29.7 cm",
+            "size_key": "PAQD340",
+            "image": "",
+            "url": ""
+          }
+        },
+        "tile_lDl07P": {
+          "type": "tile",
+          "settings": {
+            "label": "5.5 × 8.5 cm",
+            "description": "",
+            "dimensions": "5.5 × 8.5 cm",
+            "size_key": "PAQV840",
+            "image": "",
+            "url": ""
+          }
+        },
+        "tile_5H644Q": {
+          "type": "tile",
+          "settings": {
+            "label": "4.0 × 12.0 cm",
+            "description": "",
+            "dimensions": "4.0 × 12.0 cm",
+            "size_key": "PAQV340",
+            "image": "",
+            "url": ""
+          }
+        }
+      },
+      "block_order": [
+        "group_d3pC_H",
+        "tile_xIGUQY",
+        "tile_dXHCmJ",
+        "tile_48VOqk",
+        "tile_Ny1U6e",
+        "tile_UAMG2K",
+        "tile_c8q32P",
+        "tile_lS-OAD",
+        "group_wyaUGB",
+        "tile_GQZKjA",
+        "tile_XlU2ht",
+        "tile_shYB8p",
+        "group_9r_oOA",
+        "tile_AEJe5g",
+        "tile_RKIQhv",
+        "tile_bfUzRX",
+        "tile_R6amMi",
+        "group_u7Bn8f",
+        "tile__Mnm1f",
+        "tile_s7Upr7",
+        "tile_6F9wpx",
+        "tile_1eyo5g",
+        "tile_FC_Jl1",
+        "tile_NjPo6G",
+        "tile_vq6q23",
+        "tile_VysVXb",
+        "group_Zwr0x0",
+        "tile_NPMQpu",
+        "tile_jPonA3",
+        "tile_PDBCc3",
+        "tile_lRq6VB",
+        "tile_620huN",
+        "tile_lDl07P",
+        "tile_5H644Q"
+      ],
+      "settings": {
+        "size_map_metafield": "custom.opconnect_size_map",
+        "product_url": "",
+        "hero_heading": "Luminescent Stickers",
+        "show_group_nav": true,
+        "sidebar_menu": ""
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

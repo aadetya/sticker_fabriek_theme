@@ -1,0 +1,138 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "opconnect-size-landing",
+      "blocks": {
+        "group_BWdT_2": {
+          "type": "group",
+          "settings": {
+            "title": "Rond",
+            "description": ""
+          }
+        },
+        "tile_uciz16": {
+          "type": "tile",
+          "settings": {
+            "label": "1.5 cm",
+            "description": "",
+            "dimensions": "1.5 × 1.5 cm",
+            "size_key": "P3DO540",
+            "image": "",
+            "url": ""
+          }
+        },
+        "tile_gSBrKN": {
+          "type": "tile",
+          "settings": {
+            "label": "3 cm",
+            "description": "",
+            "dimensions": "3.0 × 3.0 cm",
+            "size_key": "P3DR140",
+            "image": "",
+            "url": ""
+          }
+        },
+        "tile_nOWrxC": {
+          "type": "tile",
+          "settings": {
+            "label": "4.5 cm",
+            "description": "",
+            "dimensions": "4.5 × 4.5 cm",
+            "size_key": "P3DR340",
+            "image": "",
+            "url": ""
+          }
+        },
+        "tile_tgR2Ge": {
+          "type": "tile",
+          "settings": {
+            "label": "6 cm",
+            "description": "",
+            "dimensions": "6.0 × 6.0 cm",
+            "size_key": "P3D6O40",
+            "image": "",
+            "url": ""
+          }
+        },
+        "tile_zPmF_G": {
+          "type": "tile",
+          "settings": {
+            "label": "7.5 cm",
+            "description": "",
+            "dimensions": "7.5 × 7.5 cm",
+            "size_key": "P3D8O40",
+            "image": "",
+            "url": ""
+          }
+        },
+        "group_UhIteG": {
+          "type": "group",
+          "settings": {
+            "title": "Ovaal",
+            "description": ""
+          }
+        },
+        "tile_L4LlEh": {
+          "type": "tile",
+          "settings": {
+            "label": "Oval, 4.8×7.0 cm",
+            "description": "",
+            "dimensions": "4.8 × 7.0 cm",
+            "size_key": "P3DO740",
+            "image": "",
+            "url": ""
+          }
+        },
+        "group_C1Wvua": {
+          "type": "group",
+          "settings": {
+            "title": "Speciale formaten",
+            "description": ""
+          }
+        },
+        "tile_tsDbor": {
+          "type": "tile",
+          "settings": {
+            "label": "Free format selection",
+            "description": "",
+            "dimensions": "Custom",
+            "size_key": "P3DFF40",
+            "image": "",
+            "url": ""
+          }
+        }
+      },
+      "block_order": [
+        "group_BWdT_2",
+        "tile_uciz16",
+        "tile_gSBrKN",
+        "tile_nOWrxC",
+        "tile_tgR2Ge",
+        "tile_zPmF_G",
+        "group_UhIteG",
+        "tile_L4LlEh",
+        "group_C1Wvua",
+        "tile_tsDbor"
+      ],
+      "settings": {
+        "size_map_metafield": "custom.opconnect_size_map",
+        "product_url": "",
+        "hero_heading": "3D Stickers",
+        "show_group_nav": true,
+        "sidebar_menu": ""
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

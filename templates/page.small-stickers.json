@@ -1,0 +1,41 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "browse-hero",
+      "settings": {
+        "eyebrow": "Small Stickers",
+        "heading": "Small Stickers",
+        "subheading": "Promotional and industrial stickers for branding and marketing",
+        "browse_label": "Browse all",
+        "browse_link": "/pages/browse",
+        "secondary_label": "Back to categories",
+        "secondary_link": "/",
+        "highlight_tags": "Promotional, Industrial, Cross Motor"
+      }
+    },
+    "subcats": {
+      "type": "catalog-subcategories",
+      "settings": {
+        "eyebrow": "Choose a subcategory",
+        "heading": "Pick a small-format type",
+        "subheading": "Select a product type to view available options."
+      },
+      "blocks": {
+        "promo": { "type": "subcategory", "settings": { "pill": "Promo", "title": "Promotional", "desc": "Marketing stickers for branding and promotion.", "link": "/pages/browse" } },
+        "industrial": { "type": "subcategory", "settings": { "pill": "Industrial", "title": "Industrial", "desc": "Technical and safety stickers for industrial use.", "link": "/pages/browse" } },
+        "cross": { "type": "subcategory", "settings": { "pill": "Moto", "title": "Cross Motor", "desc": "Specialized stickers for motorcycles and motor sports.", "link": "/pages/browse" } }
+      },
+      "block_order": ["promo","industrial","cross"]
+    }
+  },
+  "order": ["hero","subcats"]
+}

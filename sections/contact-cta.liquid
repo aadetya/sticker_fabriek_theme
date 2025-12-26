@@ -1,0 +1,43 @@
+{{ 'brand.css' | asset_url | stylesheet_tag }}
+
+<section class="sf-surface" style="padding:48px 0; background:{{ section.settings.bg | default: 'var(--sf-cta)' }}; color:{{ section.settings.text_color | default: '#fff' }};">
+  <div style="max-width:1200px; margin:0 auto; padding:0 clamp(16px,4vw,48px); text-align:center;">
+    <p class="sf-section-eyebrow" style="color:{{ section.settings.eyebrow_color | default: '#fff' }};">{{ section.settings.eyebrow }}</p>
+    <h2 class="sf-section-title" style="color:{{ section.settings.text_color | default: '#fff' }}; font-size:clamp(28px,4vw,40px);">{{ section.settings.heading }}</h2>
+    <p class="sf-section-sub" style="color:{{ section.settings.sub_color | default: 'rgba(255,255,255,0.85)' }};">{{ section.settings.subheading }}</p>
+    <div style="display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin-top:16px;">
+      {% if section.settings.primary_label != blank and section.settings.primary_link != blank %}
+        <a class="sf-btn" href="{{ section.settings.primary_link }}" style="background:{{ section.settings.primary_bg | default: '#fff' }}; color:{{ section.settings.primary_text | default: 'var(--sf-cta)' }};">{{ section.settings.primary_label }}</a>
+      {% endif %}
+      {% if section.settings.secondary_label != blank and section.settings.secondary_link != blank %}
+        <a class="sf-btn sf-btn--ghost" href="{{ section.settings.secondary_link }}" style="background:{{ section.settings.secondary_bg | default: 'rgba(255,255,255,0.16)' }}; color:{{ section.settings.secondary_text | default: '#fff' }}; border-color:rgba(255,255,255,0.25);">{{ section.settings.secondary_label }}</a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Contact / Quote CTA",
+  "presets": [
+    { "name": "Contact / Quote CTA" }
+  ],
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Need a custom quote?" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Talk to our team" },
+    { "type": "textarea", "id": "subheading", "label": "Subheading", "default": "Tell us about your project and we’ll help you pick the right product." },
+    { "type": "text", "id": "primary_label", "label": "Primary button label", "default": "Get a custom quote" },
+    { "type": "url", "id": "primary_link", "label": "Primary button link" },
+    { "type": "text", "id": "secondary_label", "label": "Secondary button label", "default": "Contact us" },
+    { "type": "url", "id": "secondary_link", "label": "Secondary button link" },
+    { "type": "color", "id": "bg", "label": "Background color", "default": "#2E244F", "alpha": true },
+    { "type": "color", "id": "text_color", "label": "Text color", "default": "#ffffff", "alpha": true },
+    { "type": "color", "id": "eyebrow_color", "label": "Eyebrow color", "default": "#ffffff", "alpha": true },
+    { "type": "color", "id": "sub_color", "label": "Subheading color", "default": "rgba(255,255,255,0.85)", "alpha": true },
+    { "type": "color", "id": "primary_bg", "label": "Primary button bg", "default": "#ffffff", "alpha": true },
+    { "type": "color", "id": "primary_text", "label": "Primary button text", "default": "#2E244F", "alpha": true },
+    { "type": "color", "id": "secondary_bg", "label": "Secondary button bg", "default": "rgba(255,255,255,0.16)", "alpha": true },
+    { "type": "color", "id": "secondary_text", "label": "Secondary button text", "default": "#ffffff", "alpha": true }
+  ]
+}
+{% endschema %}

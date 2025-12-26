@@ -1,0 +1,407 @@
+{%- comment -%}
+  Brand tokens derived from theme settings for easy re-branding.
+{%- endcomment -%}
+
+{%- assign sf_bg = settings.sf_bg | default: '#FBF4E9' -%}
+{%- assign sf_accent = settings.sf_accent | default: '#6CB8A3' -%}
+{%- assign sf_ink = settings.sf_ink | default: '#333333' -%}
+{%- assign sf_ink_strong = settings.sf_ink_strong | default: '#1C1C1A' -%}
+{%- assign sf_nav = settings.sf_nav | default: '#EFE9DB' -%}
+{%- assign sf_cta = settings.sf_cta | default: '#2E244F' -%}
+
+{%- assign sf_bg_r = sf_bg | color_extract: 'red' -%}
+{%- assign sf_bg_g = sf_bg | color_extract: 'green' -%}
+{%- assign sf_bg_b = sf_bg | color_extract: 'blue' -%}
+
+{%- assign sf_accent_r = sf_accent | color_extract: 'red' -%}
+{%- assign sf_accent_g = sf_accent | color_extract: 'green' -%}
+{%- assign sf_accent_b = sf_accent | color_extract: 'blue' -%}
+
+{%- assign sf_ink_r = sf_ink | color_extract: 'red' -%}
+{%- assign sf_ink_g = sf_ink | color_extract: 'green' -%}
+{%- assign sf_ink_b = sf_ink | color_extract: 'blue' -%}
+
+{%- assign sf_ink_strong_r = sf_ink_strong | color_extract: 'red' -%}
+{%- assign sf_ink_strong_g = sf_ink_strong | color_extract: 'green' -%}
+{%- assign sf_ink_strong_b = sf_ink_strong | color_extract: 'blue' -%}
+
+{%- assign sf_nav_r = sf_nav | color_extract: 'red' -%}
+{%- assign sf_nav_g = sf_nav | color_extract: 'green' -%}
+{%- assign sf_nav_b = sf_nav | color_extract: 'blue' -%}
+
+{%- assign sf_cta_r = sf_cta | color_extract: 'red' -%}
+{%- assign sf_cta_g = sf_cta | color_extract: 'green' -%}
+{%- assign sf_cta_b = sf_cta | color_extract: 'blue' -%}
+
+{%- assign sf_display_font_name = settings.sf_display_font_name | default: 'Cooper Hewitt, Inter, "Helvetica Neue", Arial, sans-serif' -%}
+{%- assign sf_body_font_name = settings.sf_body_font_name | default: 'Inter, "Helvetica Neue", Arial, sans-serif' -%}
+
+{%- if settings.sf_display_font_url != blank -%}
+  {%- assign sf_display_family = 'SFDisplayCustom' -%}
+{%- else -%}
+  {%- assign sf_display_family = sf_display_font_name -%}
+{%- endif -%}
+
+{%- if settings.sf_body_font_url != blank -%}
+  {%- assign sf_body_family = 'SFBodyCustom' -%}
+{%- else -%}
+  {%- assign sf_body_family = sf_body_font_name -%}
+{%- endif -%}
+
+{%- if settings.sf_display_font_url != blank -%}
+@font-face{
+  font-family:'SFDisplayCustom';
+  src:url('{{ settings.sf_display_font_url }}') format('woff2');
+  font-display:swap;
+}
+{%- endif -%}
+{%- if settings.sf_body_font_url != blank -%}
+@font-face{
+  font-family:'SFBodyCustom';
+  src:url('{{ settings.sf_body_font_url }}') format('woff2');
+  font-display:swap;
+}
+{%- endif -%}
+
+:root{
+  --sf-bg: {{ sf_bg }};
+  --sf-bg-rgb: {{ sf_bg_r }} {{ sf_bg_g }} {{ sf_bg_b }};
+  --sf-accent: {{ sf_accent }};
+  --sf-accent-rgb: {{ sf_accent_r }} {{ sf_accent_g }} {{ sf_accent_b }};
+  --sf-ink: {{ sf_ink }};
+  --sf-ink-rgb: {{ sf_ink_r }} {{ sf_ink_g }} {{ sf_ink_b }};
+  --sf-cta: {{ sf_cta }};
+  --sf-cta-rgb: {{ sf_cta_r }} {{ sf_cta_g }} {{ sf_cta_b }};
+  --sf-nav: {{ sf_nav }};
+  --sf-nav-rgb: {{ sf_nav_r }} {{ sf_nav_g }} {{ sf_nav_b }};
+  --sf-ink-strong: {{ sf_ink_strong }};
+  --sf-ink-strong-rgb: {{ sf_ink_strong_r }} {{ sf_ink_strong_g }} {{ sf_ink_strong_b }};
+  --sf-radius:16px;
+  --sf-font-display: {{ sf_display_family }};
+  --sf-font-body: {{ sf_body_family }};
+}
+
+/* Ensure the site never shows "white gutters" on wide viewports. */
+html,
+body{
+  background: var(--sf-bg);
+}
+
+.sf-surface{
+  background:var(--sf-bg);
+  color:var(--sf-ink);
+  font-family:var(--sf-font-body);
+}
+
+/* Keep the "Browse hero" background consistent across templates (home + category pages). */
+.browse-hero{
+  background-color: var(--sf-bg) !important;
+  background-image: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--sf-accent, #6CB8A3) 34%, var(--sf-bg, #FBF4E9)),
+    var(--sf-bg, #FBF4E9)
+  ) !important;
+}
+
+.sf-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:12px 18px;
+  border-radius:12px;
+  font-weight:800;
+  text-decoration:none;
+  background:var(--sf-cta);
+  color:#fff;
+  border:1px solid transparent;
+  transition:transform 150ms ease, box-shadow 150ms ease;
+}
+.sf-btn:hover{ transform:translateY(-1px); box-shadow:0 8px 20px rgba(46,36,79,0.22); }
+.sf-btn--ghost{
+  background:var(--sf-nav);
+  color:var(--sf-ink-strong);
+  border-color:rgba(0,0,0,0.04);
+}
+
+.sf-pill{
+  padding:6px 10px;
+  border-radius:999px;
+  font-weight:800;
+  background:var(--sf-ink-strong);
+  color:#fff;
+  display:inline-block;
+}
+
+.sf-grid{ display:grid; gap:18px; }
+.sf-grid--tiles{ grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); }
+
+.sf-tile{
+  background:rgb(255 255 255 / 1);
+  border:1px solid rgb(var(--sf-ink-rgb) / 0.10);
+  border-radius:18px;
+  padding:18px;
+  display:grid;
+  gap:10px;
+  text-decoration:none;
+  color:inherit;
+  box-shadow:0 10px 30px rgb(0 0 0 / 0.04);
+  transition:transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+.sf-tile:hover{
+  transform:translateY(-3px);
+  border-color:rgb(var(--sf-accent-rgb) / 0.40);
+  box-shadow:0 16px 44px rgb(0 0 0 / 0.10);
+}
+.sf-tile__image{
+  width:100%;
+  aspect-ratio:4/3;
+  border-radius:12px;
+  background:linear-gradient(135deg, rgb(var(--sf-accent-rgb) / 0.28), rgb(var(--sf-cta-rgb) / 0.12));
+  overflow:hidden;
+}
+.sf-tile__image img{ width:100%; height:100%; object-fit:cover; display:block; }
+.sf-tile__title{ margin:0; font-weight:800; font-family:var(--sf-font-display); color:var(--sf-ink-strong); }
+.sf-tile__desc{ margin:0; color:rgba(0,0,0,0.65); }
+
+.sf-section-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:16px;
+}
+.sf-section-eyebrow{
+  font-weight:800;
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+  color:var(--sf-ink-strong);
+  margin:0 0 6px;
+  font-family:var(--sf-font-display);
+}
+.sf-section-title{
+  margin:0;
+  font-family:var(--sf-font-display);
+  font-size:clamp(28px,4vw,40px);
+  color:var(--sf-ink-strong);
+}
+.sf-section-sub{
+  margin:6px 0 0;
+  color:rgba(0,0,0,0.68);
+  max-width:70ch;
+  font-family:var(--sf-font-body);
+}
+
+/* =============================
+   Header + announcement bar
+   ============================= */
+
+/* Make header content a bit more left-aligned than page content (Amazon-like). */
+#header-group{
+  --page-margin: 16px;
+}
+@media screen and (min-width: 750px){
+  #header-group{ --page-margin: 24px; }
+}
+
+#header-group .announcement-bar{
+  /* Exact color from provided header mock */
+  --sf-announcement-bg: #2E244F;
+  --color-background: var(--sf-announcement-bg);
+  --color-background-rgb: 46 36 79;
+  --color-foreground: rgb(255 255 255 / 1);
+  --color-foreground-rgb: 255 255 255;
+  --color-foreground-heading: rgb(255 255 255 / 1);
+  --color-foreground-heading-rgb: 255 255 255;
+  --color-border: rgb(255 255 255 / 0.16);
+  --color-border-rgb: 255 255 255;
+  background: var(--sf-announcement-bg);
+  color: rgb(255 255 255 / 1);
+  font-family: var(--sf-font-body);
+}
+#header-group .announcement-bar a{ color: inherit; }
+
+#header-group .header{
+  font-family: var(--sf-font-body);
+}
+
+#header-group .header:not([transparent]) .header__row{
+  --color-background: rgb(var(--sf-bg-rgb) / 1);
+  --color-background-rgb: var(--sf-bg-rgb);
+  --color-foreground: rgb(var(--sf-ink-strong-rgb) / 1);
+  --color-foreground-rgb: var(--sf-ink-strong-rgb);
+  --color-foreground-heading: rgb(var(--sf-ink-strong-rgb) / 1);
+  --color-foreground-heading-rgb: var(--sf-ink-strong-rgb);
+  --color-border: rgb(var(--sf-ink-rgb) / 0.10);
+  --color-border-rgb: var(--sf-ink-rgb);
+  --color-input-background: rgb(var(--sf-nav-rgb) / 1);
+  --color-input-text: rgb(var(--sf-ink-strong-rgb) / 1);
+  --color-input-text-rgb: var(--sf-ink-strong-rgb);
+  --color-input-border: rgb(var(--sf-ink-rgb) / 0.12);
+  --color-primary-button-background: rgb(var(--sf-cta-rgb) / 1);
+  --color-primary-button-text: rgb(255 255 255 / 1);
+  --color-primary-button-border: rgb(var(--sf-cta-rgb) / 1);
+}
+
+/* OnlinePrinters-inspired, two-tone header (nav row + shop-by row) */
+#header-group .header:not([transparent]) .header__row--top{
+  /* Pure white main nav row (per latest header reference) */
+  --sf-header-top-bg: #FFFFFF;
+  --color-background: var(--sf-header-top-bg);
+  --color-background-rgb: 255 255 255;
+  --color-foreground: rgb(var(--sf-ink-strong-rgb) / 1);
+  --color-foreground-rgb: var(--sf-ink-strong-rgb);
+  --color-foreground-heading: rgb(var(--sf-ink-strong-rgb) / 1);
+  --color-foreground-heading-rgb: var(--sf-ink-strong-rgb);
+  --color-border: rgb(var(--sf-ink-rgb) / 0.10);
+  --color-border-rgb: var(--sf-ink-rgb);
+
+  /* Keep inputs readable on white background */
+  --color-input-background: rgb(var(--sf-nav-rgb) / 1);
+  --color-input-text: rgb(var(--sf-ink-strong-rgb) / 1);
+  --color-input-text-rgb: var(--sf-ink-strong-rgb);
+  --color-input-border: rgb(var(--sf-ink-rgb) / 0.14);
+  background: var(--sf-header-top-bg);
+}
+
+#header-group .header:not([transparent]) .header__row--filters{
+  /* Exact color from provided header mock */
+  --sf-header-filters-bg: #F7F3ED;
+  --color-background: var(--sf-header-filters-bg);
+  --color-background-rgb: 247 243 237;
+  --color-foreground: rgb(var(--sf-ink-strong-rgb) / 1);
+  --color-foreground-rgb: var(--sf-ink-strong-rgb);
+  --color-foreground-heading: rgb(var(--sf-ink-strong-rgb) / 1);
+  --color-foreground-heading-rgb: var(--sf-ink-strong-rgb);
+  --color-border: rgb(var(--sf-ink-rgb) / 0.10);
+  --color-border-rgb: var(--sf-ink-rgb);
+  background: var(--sf-header-filters-bg);
+}
+
+/* Keep both header bars equally compact */
+#header-group .header:not([transparent]) .header__row--top .spacing-style,
+#header-group .header:not([transparent]) .header__row--filters .spacing-style{
+  /* Figma spec: py-4 (16px top/bottom) */
+  --padding-block: 16px;
+}
+
+/* Crisp separation line between the two bars */
+#header-group .header:not([transparent]) .header__row--filters{
+  /* Figma spec: subtle warm divider (#D4D0C8) */
+  border-top: 1px solid #D4D0C8;
+}
+
+/* Logo should sit cleanly on the white nav row (no badge/background) */
+#header-group .header:not([transparent]) .header__row--top .header-logo__image-container{
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 0;
+  border-radius: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+/* Make the logo visually larger (more striking) without changing theme settings. */
+#header-group .header:not([transparent]) .header__row--top .header-logo__image{
+  transform-origin: left center;
+}
+@media screen and (min-width: 750px){
+  #header-group .header:not([transparent]) .header__row--top .header-logo__image-container{
+    padding: 8px 0;
+  }
+  #header-group .header:not([transparent]) .header__row--top .header-logo__image{
+    transform: scale(1.45);
+  }
+}
+
+/* Subtle sticky depth */
+#header-group #header-component[data-sticky-state='active'] .header__row{
+  box-shadow: 0 8px 22px rgba(0,0,0,0.06);
+}
+
+/* Ensure menu text uses the brand font */
+#header-group .menu-list{
+  --menu-top-level-font-family: var(--sf-font-body) !important;
+}
+
+/* =============================
+   Footer + utilities
+   ============================= */
+
+footer.shopify-section,
+.shopify-section.footer-utilities{
+  background: var(--sf-cta);
+  color: rgb(255 255 255 / 1);
+  --color-background: rgb(var(--sf-cta-rgb) / 1);
+  --color-background-rgb: var(--sf-cta-rgb);
+  --color-foreground: rgb(255 255 255 / 1);
+  --color-foreground-rgb: 255 255 255;
+  --color-foreground-heading: rgb(255 255 255 / 1);
+  --color-foreground-heading-rgb: 255 255 255;
+  --color-border: rgb(255 255 255 / 0.18);
+  --color-border-rgb: 255 255 255;
+  --color-foreground-muted: rgb(255 255 255 / 0.92);
+  --color-primary: rgb(255 255 255 / 1);
+  --color-primary-rgb: 255 255 255;
+  --color-primary-hover: rgb(var(--sf-accent-rgb) / 1);
+  --color-primary-hover-rgb: var(--sf-accent-rgb);
+  --color-input-background: rgb(var(--sf-bg-rgb) / 1);
+  --color-input-hover-background: var(--color-input-background);
+  --color-input-text: rgb(var(--sf-ink-strong-rgb) / 1);
+  --color-input-text-rgb: var(--sf-ink-strong-rgb);
+  --color-input-border: rgb(var(--sf-ink-rgb) / 0.16);
+  --color-primary-button-background: rgb(var(--sf-accent-rgb) / 1);
+  --color-primary-button-text: rgb(var(--sf-ink-strong-rgb) / 1);
+  --color-primary-button-border: rgb(var(--sf-accent-rgb) / 1);
+  --color-primary-button-hover-background: rgb(var(--sf-accent-rgb) / 0.92);
+  --color-primary-button-hover-text: rgb(var(--sf-ink-strong-rgb) / 1);
+  --color-primary-button-hover-border: rgb(var(--sf-accent-rgb) / 0.92);
+  --color-secondary-button-background: rgb(var(--sf-nav-rgb) / 1);
+  --color-secondary-button-text: rgb(var(--sf-ink-strong-rgb) / 1);
+  --color-secondary-button-border: rgb(var(--sf-ink-rgb) / 0.10);
+  --color-secondary-button-hover-background: rgb(var(--sf-nav-rgb) / 0.88);
+  --color-secondary-button-hover-text: rgb(var(--sf-ink-strong-rgb) / 1);
+  --color-secondary-button-hover-border: rgb(var(--sf-ink-rgb) / 0.14);
+}
+
+/* Some footer internals can still carry a `color-*` class; override at the inner section level too. */
+footer.shopify-section :is(.section, .section-background),
+.shopify-section.footer-utilities :is(.section, .section-background){
+  color: rgb(255 255 255 / 1);
+  --color-background: rgb(var(--sf-cta-rgb) / 1);
+  --color-background-rgb: var(--sf-cta-rgb);
+  --color-foreground: rgb(255 255 255 / 1);
+  --color-foreground-rgb: 255 255 255;
+  --color-foreground-heading: rgb(255 255 255 / 1);
+  --color-foreground-heading-rgb: 255 255 255;
+  --color-border: rgb(255 255 255 / 0.18);
+  --color-border-rgb: 255 255 255;
+  --color-foreground-muted: rgb(255 255 255 / 0.92);
+  --color-primary: rgb(255 255 255 / 1);
+  --color-primary-rgb: 255 255 255;
+  --color-primary-hover: rgb(var(--sf-accent-rgb) / 1);
+  --color-primary-hover-rgb: var(--sf-accent-rgb);
+  --color-input-background: rgb(var(--sf-bg-rgb) / 1);
+  --color-input-text: rgb(var(--sf-ink-strong-rgb) / 1);
+  --color-input-text-rgb: var(--sf-ink-strong-rgb);
+  --color-input-border: rgb(var(--sf-ink-rgb) / 0.16);
+  --color-primary-button-background: rgb(var(--sf-accent-rgb) / 1);
+  --color-primary-button-text: rgb(var(--sf-ink-strong-rgb) / 1);
+  --color-primary-button-border: rgb(var(--sf-accent-rgb) / 1);
+  --color-primary-button-hover-background: rgb(var(--sf-accent-rgb) / 0.92);
+  --color-primary-button-hover-text: rgb(var(--sf-ink-strong-rgb) / 1);
+  --color-primary-button-hover-border: rgb(var(--sf-accent-rgb) / 0.92);
+  --color-secondary-button-background: rgb(var(--sf-nav-rgb) / 1);
+  --color-secondary-button-text: rgb(var(--sf-ink-strong-rgb) / 1);
+  --color-secondary-button-border: rgb(var(--sf-ink-rgb) / 0.10);
+  --color-secondary-button-hover-background: rgb(var(--sf-nav-rgb) / 0.88);
+  --color-secondary-button-hover-text: rgb(var(--sf-ink-strong-rgb) / 1);
+  --color-secondary-button-hover-border: rgb(var(--sf-ink-rgb) / 0.14);
+}
+
+/* Keep the integrated email-signup arrow legible on the light input surface */
+footer.shopify-section .email-signup__input-group{
+  color: var(--color-input-text);
+}

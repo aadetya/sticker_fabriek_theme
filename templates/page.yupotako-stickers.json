@@ -1,0 +1,418 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "opconnect-size-landing",
+      "blocks": {
+        "group_lbkRhn": {
+          "type": "group",
+          "settings": {
+            "title": "Rond",
+            "description": ""
+          }
+        },
+        "tile_G09q6t": {
+          "type": "tile",
+          "settings": {
+            "label": "4,5 cm",
+            "description": "",
+            "dimensions": "4,5 × 4,5 cm",
+            "size_key": "PALR340",
+            "image": "",
+            "url": ""
+          }
+        },
+        "tile_XFNBdb": {
+          "type": "tile",
+          "settings": {
+            "label": "6,5 cm",
+            "description": "",
+            "dimensions": "6,5 × 6,5 cm",
+            "size_key": "PALO040",
+            "image": "",
+            "url": ""
+          }
+        },
+        "tile_6yGAts": {
+          "type": "tile",
+          "settings": {
+            "label": "8,5 cm",
+            "description": "",
+            "dimensions": "8,5 × 8,5 cm",
+            "size_key": "PALO140",
+            "image": "",
+            "url": ""
+          }
+        },
+        "tile__paiSA": {
+          "type": "tile",
+          "settings": {
+            "label": "9,5 cm",
+            "description": "",
+            "dimensions": "9,5 × 9,5 cm",
+            "size_key": "PALR640",
+            "image": "",
+            "url": ""
+          }
+        },
+        "tile_IJ4XOZ": {
+          "type": "tile",
+          "settings": {
+            "label": "10 cm",
+            "description": "",
+            "dimensions": "10,0 × 10,0 cm",
+            "size_key": "PALO340",
+            "image": "",
+            "url": ""
+          }
+        },
+        "tile__ZZ31f": {
+          "type": "tile",
+          "settings": {
+            "label": "12 cm",
+            "description": "",
+            "dimensions": "12,0 × 12,0 cm",
+            "size_key": "PALO940",
+            "image": "",
+            "url": ""
+          }
+        },
+        "tile_ZJfw6w": {
+          "type": "tile",
+          "settings": {
+            "label": "21 cm",
+            "description": "",
+            "dimensions": "21,0 × 21,0 cm",
+            "size_key": "PALR440",
+            "image": "",
+            "url": ""
+          }
+        },
+        "group_S2-CkD": {
+          "type": "group",
+          "settings": {
+            "title": "Ovaal",
+            "description": ""
+          }
+        },
+        "tile_JCwXPH": {
+          "type": "tile",
+          "settings": {
+            "label": "4,8×7,0 cm",
+            "description": "",
+            "dimensions": "4,8 × 7,0 cm",
+            "size_key": "PALO740",
+            "image": "",
+            "url": ""
+          }
+        },
+        "tile__MKrez": {
+          "type": "tile",
+          "settings": {
+            "label": "6,8×9,8 cm",
+            "description": "",
+            "dimensions": "6,8 × 9,8 cm",
+            "size_key": "PALO840",
+            "image": "",
+            "url": ""
+          }
+        },
+        "tile_5w6jkw": {
+          "type": "tile",
+          "settings": {
+            "label": "9,5×14,5 cm",
+            "description": "",
+            "dimensions": "9,5 × 14,5 cm",
+            "size_key": "PALO640",
+            "image": "",
+            "url": ""
+          }
+        },
+        "group_nZLnWg": {
+          "type": "group",
+          "settings": {
+            "title": "Vierkant",
+            "description": ""
+          }
+        },
+        "tile_RSBbnU": {
+          "type": "tile",
+          "settings": {
+            "label": "A6-vierkant",
+            "description": "",
+            "dimensions": "10,5 × 10,5 cm",
+            "size_key": "PALQ640",
+            "image": "",
+            "url": ""
+          }
+        },
+        "tile_-PjcKW": {
+          "type": "tile",
+          "settings": {
+            "label": "A5-vierkant",
+            "description": "",
+            "dimensions": "14,8 × 14,8 cm",
+            "size_key": "PALQ540",
+            "image": "",
+            "url": ""
+          }
+        },
+        "tile_bGL32j": {
+          "type": "tile",
+          "settings": {
+            "label": "A4-vierkant",
+            "description": "",
+            "dimensions": "21,0 × 21,0 cm",
+            "size_key": "PALQ440",
+            "image": "",
+            "url": ""
+          }
+        },
+        "tile_11Uyfy": {
+          "type": "tile",
+          "settings": {
+            "label": "A3-vierkant",
+            "description": "",
+            "dimensions": "29,7 × 29,7 cm",
+            "size_key": "PALQ340",
+            "image": "",
+            "url": ""
+          }
+        },
+        "group_zju5TY": {
+          "type": "group",
+          "settings": {
+            "title": "DIN-formaten",
+            "description": ""
+          }
+        },
+        "tile_LLafWx": {
+          "type": "tile",
+          "settings": {
+            "label": "A8",
+            "description": "",
+            "dimensions": "5,2 × 7,4 cm",
+            "size_key": "PALA840",
+            "image": "",
+            "url": ""
+          }
+        },
+        "tile_9odqu4": {
+          "type": "tile",
+          "settings": {
+            "label": "A7",
+            "description": "",
+            "dimensions": "7,4 × 10,5 cm",
+            "size_key": "PALA740",
+            "image": "",
+            "url": ""
+          }
+        },
+        "tile_z5Jn9Y": {
+          "type": "tile",
+          "settings": {
+            "label": "A6",
+            "description": "",
+            "dimensions": "10,5 × 14,8 cm",
+            "size_key": "PALA640",
+            "image": "",
+            "url": ""
+          }
+        },
+        "tile_fk2Ugg": {
+          "type": "tile",
+          "settings": {
+            "label": "A5",
+            "description": "",
+            "dimensions": "14,8 × 21,0 cm",
+            "size_key": "PALA540",
+            "image": "",
+            "url": ""
+          }
+        },
+        "tile_EzZF5p": {
+          "type": "tile",
+          "settings": {
+            "label": "A4",
+            "description": "",
+            "dimensions": "21,0 × 29,7 cm",
+            "size_key": "PALA440",
+            "image": "",
+            "url": ""
+          }
+        },
+        "tile_SF3Oth": {
+          "type": "tile",
+          "settings": {
+            "label": "A3",
+            "description": "",
+            "dimensions": "29,7 × 42,0 cm",
+            "size_key": "PALA340",
+            "image": "",
+            "url": ""
+          }
+        },
+        "tile_-R2jZ4": {
+          "type": "tile",
+          "settings": {
+            "label": "A2",
+            "description": "",
+            "dimensions": "42,0 × 59,4 cm",
+            "size_key": "PALA240",
+            "image": "",
+            "url": ""
+          }
+        },
+        "tile_GzC3Lo": {
+          "type": "tile",
+          "settings": {
+            "label": "DL",
+            "description": "",
+            "dimensions": "10,5 × 21,0 cm",
+            "size_key": "PALDL40",
+            "image": "",
+            "url": ""
+          }
+        },
+        "group_LncXeq": {
+          "type": "group",
+          "settings": {
+            "title": "Speciale formaten",
+            "description": ""
+          }
+        },
+        "tile_Ob_DHV": {
+          "type": "tile",
+          "settings": {
+            "label": "Vrije invoer formaat",
+            "description": "",
+            "dimensions": "Custom",
+            "size_key": "PALFF40",
+            "image": "",
+            "url": ""
+          }
+        },
+        "tile_Lv62qz": {
+          "type": "tile",
+          "settings": {
+            "label": "5,0 × 5,0 cm",
+            "description": "",
+            "dimensions": "5,0 × 5,0 cm",
+            "size_key": "PALT340",
+            "image": "",
+            "url": ""
+          }
+        },
+        "tile_S3oyFn": {
+          "type": "tile",
+          "settings": {
+            "label": "A6 half",
+            "description": "",
+            "dimensions": "5,0 × 14,8 cm",
+            "size_key": "PALH640",
+            "image": "",
+            "url": ""
+          }
+        },
+        "tile_GjUG8s": {
+          "type": "tile",
+          "settings": {
+            "label": "A5 half",
+            "description": "",
+            "dimensions": "7,2 × 21,0 cm",
+            "size_key": "PALH540",
+            "image": "",
+            "url": ""
+          }
+        },
+        "tile_p3ZBdN": {
+          "type": "tile",
+          "settings": {
+            "label": "1/3 A3",
+            "description": "",
+            "dimensions": "14,0 × 29,7 cm",
+            "size_key": "PALD340",
+            "image": "",
+            "url": ""
+          }
+        },
+        "tile_hArlKv": {
+          "type": "tile",
+          "settings": {
+            "label": "5,5 × 8,5 cm",
+            "description": "",
+            "dimensions": "5,5 × 8,5 cm",
+            "size_key": "PALV840",
+            "image": "",
+            "url": ""
+          }
+        },
+        "tile_EVKgTz": {
+          "type": "tile",
+          "settings": {
+            "label": "4,0 × 12,0 cm",
+            "description": "",
+            "dimensions": "4,0 × 12,0 cm",
+            "size_key": "PALV340",
+            "image": "",
+            "url": ""
+          }
+        }
+      },
+      "block_order": [
+        "group_lbkRhn",
+        "tile_G09q6t",
+        "tile_XFNBdb",
+        "tile_6yGAts",
+        "tile__paiSA",
+        "tile_IJ4XOZ",
+        "tile__ZZ31f",
+        "tile_ZJfw6w",
+        "group_S2-CkD",
+        "tile_JCwXPH",
+        "tile__MKrez",
+        "tile_5w6jkw",
+        "group_nZLnWg",
+        "tile_RSBbnU",
+        "tile_-PjcKW",
+        "tile_bGL32j",
+        "tile_11Uyfy",
+        "group_zju5TY",
+        "tile_LLafWx",
+        "tile_9odqu4",
+        "tile_z5Jn9Y",
+        "tile_fk2Ugg",
+        "tile_EzZF5p",
+        "tile_SF3Oth",
+        "tile_-R2jZ4",
+        "tile_GzC3Lo",
+        "group_LncXeq",
+        "tile_Ob_DHV",
+        "tile_Lv62qz",
+        "tile_S3oyFn",
+        "tile_GjUG8s",
+        "tile_p3ZBdN",
+        "tile_hArlKv",
+        "tile_EVKgTz"
+      ],
+      "settings": {
+        "size_map_metafield": "custom.opconnect_size_map",
+        "product_url": "",
+        "hero_heading": "YUPOTako Stickers",
+        "show_group_nav": true,
+        "sidebar_menu": ""
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

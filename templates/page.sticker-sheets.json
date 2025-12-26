@@ -1,0 +1,40 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "browse-hero",
+      "settings": {
+        "eyebrow": "Sticker Sheets",
+        "heading": "Sticker Sheets",
+        "subheading": "Multiple stickers on sheets for collections and distribution",
+        "browse_label": "Browse all",
+        "browse_link": "/pages/browse",
+        "secondary_label": "Back to categories",
+        "secondary_link": "/",
+        "highlight_tags": "Sheets, Stickers on Sheets"
+      }
+    },
+    "subcats": {
+      "type": "catalog-subcategories",
+      "settings": {
+        "eyebrow": "Choose a subcategory",
+        "heading": "Pick a sheet type",
+        "subheading": "Select a sheet format to view available options."
+      },
+      "blocks": {
+        "sheets": { "type": "subcategory", "settings": { "pill": "Sheets", "title": "Sheets", "desc": "Multiple stickers on a single sheet.", "link": "/pages/browse" } },
+        "stickers-on-sheets": { "type": "subcategory", "settings": { "pill": "Kiss-cut", "title": "Stickers on Sheets", "desc": "Kiss-cut stickers on backing sheets.", "link": "/pages/browse" } }
+      },
+      "block_order": ["sheets","stickers-on-sheets"]
+    }
+  },
+  "order": ["hero","subcats"]
+}

@@ -1,0 +1,37 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "browse_hero": {
+      "type": "browse-hero",
+      "settings": {
+        "eyebrow": "Sticker webstore",
+        "heading": "Shop every sticker & label",
+        "subheading": "Browse Stickerit + OnlinePrinters with category, subcategory, and Amazon-style filters.",
+        "browse_label": "Browse all products",
+        "secondary_label": "See materials",
+        "secondary_link": "/pages/materials",
+        "highlight_tags": "Custom shapes, Eco-friendly, Fast shipping"
+      }
+    },
+    "catalog": {
+      "type": "figma-catalog",
+      "settings": {
+        "product_limit": 60,
+        "heading": "Browse by category",
+        "subheading": "Filter by shape, material, application, industry, or properties."
+      }
+    }
+  },
+  "order": [
+    "browse_hero",
+    "catalog"
+  ]
+}
